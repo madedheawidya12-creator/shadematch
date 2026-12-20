@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/*
+  Palet dasar ShadeMatch: hitam-putih ala Sephora, tanpa aksen warna
+  agar swatch shade menjadi satu-satunya sumber warna di halaman.
+*/
+@theme {
+  --color-ink: #0a0a0a;
+  --color-paper: #fafafa;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}

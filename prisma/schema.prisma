@@ -1,0 +1,180 @@
+// Schema ShadeMatch — mengacu pada PRD bagian 8 (Model data).
+// Semua data dummy; tidak ada data pribadi asli.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum Category {
+  FOUNDATION
+  CONCEALER
+}
+
+enum Finish {
+  MATTE
+  NATURAL
+  DEWY
+}
+
+enum Undertone {
+  WARM
+  COOL
+  NEUTRAL
+  OLIVE
+}
+
+enum SkinType {
+  OILY
+  DRY
+  COMBINATION
+  NORMAL
+  SENSITIVE
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(CUSTOMER)
+  createdAt    DateTime @default(now())
+
+  skinProfiles SkinProfile[]
+  feedbacks    Feedback[]
+  favorites    Favorite[]
+}
+
+model Brand {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  createdAt DateTime  @default(now())
+
+  products  Product[]
+}
+
+model Product {
+  id        String     @id @default(cuid())
+  brandId   String
+  brand     Brand      @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  name      String
+  category  Category   @default(FOUNDATION)
+  price     Int
+  finish    Finish
+  skinTypes SkinType[]
+  createdAt DateTime   @default(now())
+
+  shades    Shade[]
+
+  @@unique([brandId, name])
+  @@index([brandId])
+}
+
+// `finish` dan `skinTypes` tidak disimpan ulang di Shade: seluruh shade
+// mewarisi atribut tersebut dari Product (lihat PRD bagian 7).
+model Shade {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  code      String
+  name      String
+  hex       String
+  labL      Float
+  labA      Float
+  labB      Float
+  undertone Undertone
+  depth     Int
+  createdAt DateTime @default(now())
+
+  recommendations Recommendation[]
+  favorites       Favorite[]
+  returnRecords   ReturnRecord[]
+
+  @@unique([productId, code])
+  @@index([productId])
+  @@index([undertone, depth])
+  @@index([depth])
+}
+
+model SkinProfile {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  depth     Int
+  undertone Undertone
+  skinType  SkinType
+  budgetMax Int
+  finish    Finish?
+  createdAt DateTime  @default(now())
+
+  recommendations Recommendation[]
+
+  @@index([userId])
+}
+
+// Satu SkinProfile menghasilkan tepat satu set rekomendasi berperingkat.
+// Kuis ulang membuat SkinProfile baru sehingga riwayat tetap utuh.
+model Recommendation {
+  id        String      @id @default(cuid())
+  profileId String
+  profile   SkinProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  shadeId   String
+  shade     Shade       @relation(fields: [shadeId], references: [id], onDelete: Cascade)
+  rank      Int
+  score     Float
+  reason    String
+  createdAt DateTime    @default(now())
+
+  feedbacks Feedback[]
+
+  @@unique([profileId, rank])
+  @@unique([profileId, shadeId])
+  @@index([shadeId])
+}
+
+model Feedback {
+  id               String         @id @default(cuid())
+  recommendationId String
+  recommendation   Recommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
+  userId           String
+  user             User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isMatch          Boolean
+  note             String?
+  createdAt        DateTime       @default(now())
+
+  @@index([recommendationId])
+  @@index([userId])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shadeId   String
+  shade     Shade    @relation(fields: [shadeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, shadeId])
+  @@index([shadeId])
+}
+
+// Data dummy untuk widget tren retur di dashboard admin.
+model ReturnRecord {
+  id      String   @id @default(cuid())
+  shadeId String
+  shade   Shade    @relation(fields: [shadeId], references: [id], onDelete: Cascade)
+  reason  String
+  month   DateTime
+
+  @@index([shadeId])
+  @@index([month])
+}
