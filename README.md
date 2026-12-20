@@ -4,7 +4,13 @@ Aplikasi web rekomendasi shade foundation/concealer untuk pelanggan (proyek UAS 
 
 ## Status
 
-Langkah 1 (inisialisasi proyek, Tailwind, Prisma schema) sudah dikerjakan. Fitur aplikasi menyusul sesuai urutan di `AGENTS.md`.
+Sudah dikerjakan:
+- Langkah 1: inisialisasi proyek, Tailwind, Prisma schema.
+- Langkah 2: autentikasi NextAuth (Credentials, password di-hash bcrypt) dengan role `CUSTOMER`/`ADMIN`, halaman `/daftar` dan `/masuk`, serta proteksi route berbasis role di `proxy.ts` (penerus `middleware.ts` di Next.js 16).
+
+Belum: kuis, rekomender, seed, dashboard, evaluasi. Halaman `/kuis` dan `/admin` masih placeholder.
+
+Belum ada akun demo sampai langkah seed dikerjakan. Registrasi publik selalu membuat role `CUSTOMER`.
 
 ## Prasyarat
 
