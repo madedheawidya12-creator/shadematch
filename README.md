@@ -8,9 +8,31 @@ Sudah dikerjakan:
 - Langkah 1: inisialisasi proyek, Tailwind, Prisma schema.
 - Langkah 2: autentikasi NextAuth (Credentials, password di-hash bcrypt) dengan role `CUSTOMER`/`ADMIN`, halaman `/daftar` dan `/masuk`, serta proteksi route berbasis role di `proxy.ts` (penerus `middleware.ts` di Next.js 16).
 
-Belum: kuis, rekomender, seed, dashboard, evaluasi. Halaman `/kuis` dan `/admin` masih placeholder.
+- Langkah 3: seed katalog dummy (5 brand, 153 shade) + data retur dummy + akun demo.
 
-Belum ada akun demo sampai langkah seed dikerjakan. Registrasi publik selalu membuat role `CUSTOMER`.
+Belum: kuis, rekomender, dashboard, evaluasi. Halaman `/kuis` dan `/admin` masih placeholder.
+
+## Akun demo (dummy, hanya untuk seed)
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@shadematch.test` | `Admin#2026` |
+| Customer | `customer@shadematch.test` | `Customer#2026` |
+
+Password ini hanya untuk data dummy lokal, bukan rahasia. Registrasi publik selalu membuat role `CUSTOMER`.
+
+## Perintah seed
+
+```bash
+npm run seed
+```
+
+Perintah ini menjalankan `prisma/seed.ts` (mode dry-run saat ini karena database belum terpasang di mesin ini). Outputnya:
+- Validasi distribusi katalog (153 shade total, 5 brand dengan 30-35 shade masing-masing, depth 1-10 minimal 10 per level, semua undertone terwakili).
+- Menampilkan 3 contoh shade pertama (kode, nama, depth, undertone, hex).
+- Menampilkan ringkasan akun demo.
+
+**Catatan:** Saat database PostgreSQL tersedia (via `npx prisma migrate dev`), seed akan membuat data lengkap ke tabel User, Brand, Product, Shade, ReturnRecord, dan akun demo. Untuk pengembangan lokal tanpa DB, `prisma/seed.ts` menjalankan validasi distribusi di console saja.
 
 ## Prasyarat
 
@@ -32,7 +54,10 @@ cp .env.example .env
 npx prisma migrate dev
 npx prisma generate
 
-# 4. Jalankan
+# 4. Isi katalog, data retur, dan akun demo
+npm run seed
+
+# 5. Jalankan
 npm run dev
 ```
 
@@ -49,6 +74,7 @@ Buka http://localhost:3000.
 | `npm run db:generate` | Generate Prisma Client ke `lib/generated/prisma` |
 | `npm run db:migrate` | Buat/terapkan migrasi Prisma |
 | `npm run db:studio` | Prisma Studio |
+| `npm run seed` | Isi ulang katalog dummy, data retur, dan akun demo (menghapus data lama) |
 
 ## Catatan keamanan
 
