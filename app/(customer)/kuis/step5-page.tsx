@@ -4,7 +4,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { feedbackSchema, favoriteSchema } from "@/lib/validators";
 import { logoutAction } from "@/app/actions/auth";
-import recommend from "../../../../lib/recommender";
+import recommend, { type Recommendation } from "../../../lib/recommender";
 import type { Shade } from "@/lib/generated/prisma/client";
 import Link from "next/link";
 
@@ -194,7 +194,7 @@ export default async function Step5() {
         : null}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        {recommendations.map((rec) => {
+        {recommendations.map((rec: Recommendation) => {
           // Tambahkan type annotation supaya TSC tidak kelit
           const r = rec as { shade: Shade; score: number; reason: string };
           const shadeId = r.shade.id;

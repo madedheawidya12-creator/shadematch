@@ -19,9 +19,9 @@ import type { Shade } from "@/lib/generated/prisma/client";
 // oleh modul rekomendasi (harga, skinTypes, finish).
 // Tipe ini digunakan oleh seed, test, dan API layer.
 type ShadeWithScore = Shade & {
-  price: number;
-  skinTypes: string[];
-  finish: string;
+  price?: number;
+  skinTypes?: string[];
+  finish?: string;
 };
 
 // Struktur input kuis.
@@ -105,7 +105,8 @@ export function recommend(
   shades: readonly ShadeWithScore[]
 ): Recommendation[] {
   // 1. Hard filter: buang shade dengan harga di atas budget_max
-  const filtered = shades.filter((s) => s.price <= input.budgetMax);
+  // Jika price undefined, shade difilter out
+  const filtered = shades.filter((s) => s.price !== undefined && s.price <= input.budgetMax);
 
   if (filtered.length === 0) {
     return [];
@@ -121,11 +122,11 @@ export function recommend(
     const de = deltaE76(L, a, b, shade.labL, shade.labA, shade.labB);
     const warnaScore = scoreColor(de);
 
-    // b. Skor harga
-    const hargaScore = scoreHarga(shade.price, input.budgetMax);
+    // b. Skor harga (default 0 jika price undefined, maksimal score jika 0)
+    const hargaScore = shade.price !== undefined ? scoreHarga(shade.price, input.budgetMax) : 0;
 
-    // c. Skor jenis kulit
-    const kulitScore = scoreKulit(input.skinType, shade.skinTypes);
+    // c. Skor jenis kulit (default 0 jika skinTypes undefined)
+    const kulitScore = shade.skinTypes !== undefined ? scoreKulit(input.skinType, shade.skinTypes) : 0;
 
     // d. Skor finish
     const finishChosen = isFinishChosen(input.finish);

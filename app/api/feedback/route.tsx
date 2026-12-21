@@ -10,6 +10,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    // Cek role CUSTOMER
+    if (session.user.role !== "CUSTOMER") {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
     const body = await request.json();
     const result = feedbackSchema.safeParse(body);
 
@@ -19,7 +24,24 @@ export async function POST(request: Request) {
 
     const { recommendationId, isMatch, note } = result.data;
 
-    // Create feedback record
+    // Cek apakah feedback sudah ada (mencegah data ganda)
+    const existingFeedback = await prisma.feedback.findFirst({
+      where: {
+        recommendationId,
+        userId: session.user.id,
+      },
+    });
+
+    if (existingFeedback) {
+      // Update feedback lama
+      const updatedFeedback = await prisma.feedback.update({
+        where: { id: existingFeedback.id },
+        data: { isMatch, note },
+      });
+      return NextResponse.json({ success: true, feedback: updatedFeedback });
+    }
+
+    // Create feedback record baru
     const feedback = await prisma.feedback.create({
       data: {
         recommendationId,
