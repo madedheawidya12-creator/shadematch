@@ -49,3 +49,17 @@ export const quizCompletionSchema = z.object({
 });
 
 export type QuizCompletionInput = z.infer<typeof quizCompletionSchema>;
+
+export const feedbackSchema = z.object({
+  recommendationId: z.string("ID rekomendasi wajib berupa string"),
+  isMatch: z.boolean(),
+  note: z.string().optional(),
+});
+
+export type FeedbackInput = z.infer<typeof feedbackSchema>;
+
+export const favoriteSchema = z.object({
+  shadeId: z.string().uuid("ID shade tidak valid"),
+});
+
+export type FavoriteInput = z.infer<typeof favoriteSchema>;
