@@ -1,11 +1,21 @@
 // eslint-disable @typescript-eslint/ban-ts-comment
-// @ts-nocheck
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { logoutAction } from "@/app/actions/auth";
-import recommend from "@/lib/recommender";
 import type { Shade } from "@/lib/generated/prisma/client";
+import recommend from "../../../../lib/recommender";
+
+// Tipe Shade lengkap dengan properti rekomendasi (price, skinTypes, finish)
+// yang ditambah ke tipe Shade dari Prisma client.
+type ShadeWithScore = Shade & {
+  price: number;
+  skinTypes: string[];
+  finish: string;
+} & {
+  favorites: never[];
+  returnRecords: never[];
+};
 import Link from "next/link";
 
 export default async function Step5() {
@@ -37,7 +47,7 @@ export default async function Step5() {
   }
 
   // 2. Sample shade data (hardcoded dari hasil seed).
-  const sampleShades: Shade[] = [
+  const sampleShades: ShadeWithScore[] = [
     {
       id: "s1",
       productId: "p1",
