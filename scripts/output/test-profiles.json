@@ -1,0 +1,3818 @@
+{
+  "seed": 42,
+  "count": 150,
+  "profiles": [
+    {
+      "id": "profile-001",
+      "trueDepth": 1,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 78.4,
+        "a": 7.9,
+        "b": 21.06
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "neutral",
+        "skinType": "normal",
+        "budgetMax": 220000
+      },
+      "relevantCodes": [
+        "VS-F1-09",
+        "NS-F2-05",
+        "VS-C1-02",
+        "LB-F1-12",
+        "PB-F2-10",
+        "PB-F1-05",
+        "AC-F1-12",
+        "AC-F2-02",
+        "PB-F1-13",
+        "LB-C1-02",
+        "AC-F1-06",
+        "LB-F1-01"
+      ]
+    },
+    {
+      "id": "profile-002",
+      "trueDepth": 2,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 71.45,
+        "a": 7.5,
+        "b": 21.15
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "warm",
+        "skinType": "combination",
+        "budgetMax": 180000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "PB-F1-01",
+        "LB-F1-01",
+        "NS-F2-03",
+        "NS-F1-07",
+        "NS-C1-03",
+        "VS-C1-02"
+      ]
+    },
+    {
+      "id": "profile-003",
+      "trueDepth": 3,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 65.56,
+        "a": 7.01,
+        "b": 19.91
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "neutral",
+        "skinType": "dry",
+        "budgetMax": 100000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "VS-C1-01",
+        "LB-F2-05",
+        "PB-F1-09",
+        "NS-F1-07"
+      ]
+    },
+    {
+      "id": "profile-004",
+      "trueDepth": 4,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 57.42,
+        "a": 8.57,
+        "b": 20.09
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "warm",
+        "skinType": "sensitive",
+        "budgetMax": 330000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "VS-F1-14",
+        "AC-F2-07",
+        "AC-C1-03",
+        "VS-C1-03",
+        "LB-F2-04",
+        "PB-F1-07",
+        "NS-F1-05",
+        "PB-C1-01",
+        "AC-F2-09"
+      ]
+    },
+    {
+      "id": "profile-005",
+      "trueDepth": 5,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 52.04,
+        "a": 7.07,
+        "b": 18.65
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "warm",
+        "skinType": "normal",
+        "budgetMax": 210000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "VS-C1-07",
+        "AC-F2-09",
+        "NS-F1-05",
+        "PB-F1-07",
+        "PB-C1-01",
+        "PB-F2-06",
+        "LB-F2-06",
+        "AC-C1-05",
+        "AC-F2-07",
+        "VS-F1-14",
+        "AC-C1-03",
+        "VS-C1-03",
+        "LB-F2-07"
+      ]
+    },
+    {
+      "id": "profile-006",
+      "trueDepth": 6,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 45.01,
+        "a": 8.48,
+        "b": 21.08
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "warm",
+        "skinType": "dry",
+        "budgetMax": 230000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "LB-F1-02",
+        "AC-F1-09",
+        "LB-F1-14",
+        "AC-C1-02",
+        "AC-F1-08",
+        "AC-C1-05",
+        "PB-F2-06",
+        "PB-F1-08"
+      ]
+    },
+    {
+      "id": "profile-007",
+      "trueDepth": 7,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 40,
+        "a": 8.36,
+        "b": 20.58
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "olive",
+        "skinType": "sensitive",
+        "budgetMax": 300000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "PB-F1-08",
+        "NS-C1-05",
+        "AC-F1-08",
+        "LB-F1-02",
+        "PB-F1-03",
+        "LB-F2-09",
+        "PB-F1-11",
+        "PB-F1-02",
+        "AC-F1-09",
+        "LB-F1-08"
+      ]
+    },
+    {
+      "id": "profile-008",
+      "trueDepth": 8,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 31.36,
+        "a": 7.03,
+        "b": 19.58
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "warm",
+        "skinType": "oily",
+        "budgetMax": 550000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "NS-F1-04",
+        "PB-C1-06",
+        "VS-F2-01",
+        "AC-C1-04",
+        "NS-F2-07",
+        "VS-F1-02",
+        "NS-F2-02"
+      ]
+    },
+    {
+      "id": "profile-009",
+      "trueDepth": 9,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 28.22,
+        "a": 7.56,
+        "b": 20.62
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "warm",
+        "skinType": "sensitive",
+        "budgetMax": 140000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "VS-F1-02",
+        "NS-F1-04",
+        "PB-F2-08",
+        "PB-F1-10",
+        "AC-C1-04",
+        "PB-C1-06",
+        "NS-F2-10",
+        "VS-F2-01"
+      ]
+    },
+    {
+      "id": "profile-010",
+      "trueDepth": 10,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 21.7,
+        "a": 7.87,
+        "b": 20.24
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "warm",
+        "skinType": "normal",
+        "budgetMax": 250000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "AC-F1-02",
+        "PB-C1-03",
+        "VS-F2-07",
+        "NS-C1-06",
+        "PB-F2-08",
+        "PB-F1-12",
+        "VS-F1-06",
+        "PB-F1-10",
+        "VS-F1-13"
+      ]
+    },
+    {
+      "id": "profile-011",
+      "trueDepth": 1,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 77.8,
+        "a": 12.69,
+        "b": 8.59
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "cool",
+        "skinType": "combination",
+        "budgetMax": 300000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-F1-10",
+        "LB-F1-11",
+        "LB-F2-03"
+      ]
+    },
+    {
+      "id": "profile-012",
+      "trueDepth": 2,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 69.96,
+        "a": 12.39,
+        "b": 7.44
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "cool",
+        "skinType": "combination",
+        "budgetMax": 130000
+      },
+      "relevantCodes": [
+        "NS-F1-02",
+        "VS-C1-05",
+        "AC-F1-13",
+        "LB-F2-03",
+        "VS-F1-07",
+        "VS-C1-06",
+        "PB-F2-04",
+        "AC-F1-10",
+        "LB-F1-06"
+      ]
+    },
+    {
+      "id": "profile-013",
+      "trueDepth": 3,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 63.64,
+        "a": 12.95,
+        "b": 7.04
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "cool",
+        "skinType": "combination",
+        "budgetMax": 200000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "LB-C1-01",
+        "NS-F2-09",
+        "AC-F1-10",
+        "VS-F1-07",
+        "PB-F2-04",
+        "VS-C1-06",
+        "LB-C1-03",
+        "NS-F1-02"
+      ]
+    },
+    {
+      "id": "profile-014",
+      "trueDepth": 4,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 59.3,
+        "a": 11.67,
+        "b": 7.12
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "cool",
+        "skinType": "normal",
+        "budgetMax": 250000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "LB-C1-03",
+        "PB-C1-04",
+        "VS-F2-05",
+        "NS-F2-09",
+        "LB-C1-01",
+        "AC-F2-03",
+        "AC-F1-10",
+        "NS-F1-14"
+      ]
+    },
+    {
+      "id": "profile-015",
+      "trueDepth": 5,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 50.77,
+        "a": 12.73,
+        "b": 7.61
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "cool",
+        "skinType": "sensitive",
+        "budgetMax": 540000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "PB-F2-02",
+        "NS-C1-01",
+        "AC-F2-03",
+        "LB-C1-05"
+      ]
+    },
+    {
+      "id": "profile-016",
+      "trueDepth": 6,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 46.22,
+        "a": 11.98,
+        "b": 7.05
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "cool",
+        "skinType": "dry",
+        "budgetMax": 230000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "LB-C1-05",
+        "AC-F1-05",
+        "PB-F2-02"
+      ]
+    },
+    {
+      "id": "profile-017",
+      "trueDepth": 7,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 37.48,
+        "a": 11.44,
+        "b": 9.48
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "cool",
+        "skinType": "oily",
+        "budgetMax": 170000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-F1-03",
+        "NS-F2-08",
+        "PB-F2-07",
+        "PB-F1-04",
+        "PB-F2-05",
+        "AC-F2-06"
+      ]
+    },
+    {
+      "id": "profile-018",
+      "trueDepth": 8,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 32.09,
+        "a": 11.79,
+        "b": 7.8
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "cool",
+        "skinType": "dry",
+        "budgetMax": 290000
+      },
+      "relevantCodes": [
+        "PB-F2-05",
+        "PB-F1-06",
+        "PB-F1-04",
+        "NS-F1-01"
+      ]
+    },
+    {
+      "id": "profile-019",
+      "trueDepth": 9,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 25.79,
+        "a": 11.99,
+        "b": 8.33
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "cool",
+        "skinType": "dry",
+        "budgetMax": 200000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-F1-06",
+        "NS-F1-01",
+        "VS-F2-09",
+        "NS-F2-01",
+        "AC-F2-04",
+        "VS-F1-10",
+        "AC-F1-01",
+        "AC-F1-03",
+        "AC-F1-11",
+        "AC-F1-04",
+        "NS-F2-06",
+        "PB-F1-06"
+      ]
+    },
+    {
+      "id": "profile-020",
+      "trueDepth": 10,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 19.32,
+        "a": 12.34,
+        "b": 7.16
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "cool",
+        "skinType": "dry",
+        "budgetMax": 140000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "AC-F1-11",
+        "AC-F1-04",
+        "NS-F2-06",
+        "AC-C1-06",
+        "NS-F1-06"
+      ]
+    },
+    {
+      "id": "profile-021",
+      "trueDepth": 1,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 78.31,
+        "a": 8.42,
+        "b": 13.94
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "neutral",
+        "skinType": "sensitive",
+        "budgetMax": 550000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "LB-F1-04"
+      ]
+    },
+    {
+      "id": "profile-022",
+      "trueDepth": 2,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 70.18,
+        "a": 9.74,
+        "b": 14.08
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "neutral",
+        "skinType": "oily",
+        "budgetMax": 310000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "VS-F2-04",
+        "LB-F1-06",
+        "LB-F1-05",
+        "LB-C1-04",
+        "NS-F1-09",
+        "VS-F1-04",
+        "PB-F1-09",
+        "VS-F2-08",
+        "AC-F1-07"
+      ]
+    },
+    {
+      "id": "profile-023",
+      "trueDepth": 3,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 66.35,
+        "a": 8.42,
+        "b": 13.67
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "neutral",
+        "skinType": "sensitive",
+        "budgetMax": 340000
+      },
+      "relevantCodes": [
+        "VS-F2-08",
+        "PB-F1-09",
+        "LB-F1-05",
+        "LB-C1-04",
+        "VS-F1-04",
+        "AC-F1-07",
+        "LB-F1-06",
+        "VS-F2-04",
+        "NS-F1-09"
+      ]
+    },
+    {
+      "id": "profile-024",
+      "trueDepth": 4,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 59.65,
+        "a": 8.11,
+        "b": 12.71
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "neutral",
+        "skinType": "sensitive",
+        "budgetMax": 480000
+      },
+      "relevantCodes": [
+        "PB-F2-09",
+        "NS-F1-14",
+        "AC-F1-07",
+        "VS-F2-08"
+      ]
+    },
+    {
+      "id": "profile-025",
+      "trueDepth": 5,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 52.77,
+        "a": 9.67,
+        "b": 15.06
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "neutral",
+        "skinType": "sensitive",
+        "budgetMax": 310000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-F2-06",
+        "LB-F2-02",
+        "LB-F2-07",
+        "LB-F2-11",
+        "NS-F1-14"
+      ]
+    },
+    {
+      "id": "profile-026",
+      "trueDepth": 6,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 45.2,
+        "a": 9.88,
+        "b": 14.38
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "neutral",
+        "skinType": "dry",
+        "budgetMax": 160000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "LB-F2-08",
+        "PB-F1-11",
+        "LB-F2-09",
+        "LB-F2-07",
+        "PB-F1-02"
+      ]
+    },
+    {
+      "id": "profile-027",
+      "trueDepth": 7,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 37.7,
+        "a": 9.3,
+        "b": 14.68
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "neutral",
+        "skinType": "normal",
+        "budgetMax": 320000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "LB-F1-08",
+        "PB-F1-03",
+        "PB-F1-02",
+        "LB-F2-09",
+        "AC-F2-06",
+        "PB-F1-11",
+        "NS-F2-07"
+      ]
+    },
+    {
+      "id": "profile-028",
+      "trueDepth": 8,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 32.01,
+        "a": 8.28,
+        "b": 12.64
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "neutral",
+        "skinType": "normal",
+        "budgetMax": 450000
+      },
+      "relevantCodes": [
+        "AC-F2-06",
+        "NS-F2-02",
+        "NS-F2-07",
+        "NS-C1-02"
+      ]
+    },
+    {
+      "id": "profile-029",
+      "trueDepth": 9,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 25.26,
+        "a": 9.33,
+        "b": 14.05
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "neutral",
+        "skinType": "combination",
+        "budgetMax": 320000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-C1-02",
+        "VS-F1-13",
+        "NS-F2-10",
+        "VS-F1-03"
+      ]
+    },
+    {
+      "id": "profile-030",
+      "trueDepth": 10,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 19.27,
+        "a": 8.3,
+        "b": 14.01
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "neutral",
+        "skinType": "combination",
+        "budgetMax": 420000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "AC-C1-01",
+        "VS-F1-03",
+        "VS-F1-13",
+        "PB-F1-12"
+      ]
+    },
+    {
+      "id": "profile-031",
+      "trueDepth": 1,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 76.02,
+        "a": 3.3,
+        "b": 17.33
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "olive",
+        "skinType": "oily",
+        "budgetMax": 340000
+      },
+      "relevantCodes": [
+        "NS-F1-03",
+        "NS-F1-08",
+        "LB-F1-10",
+        "PB-F2-03"
+      ]
+    },
+    {
+      "id": "profile-032",
+      "trueDepth": 2,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 69.79,
+        "a": 3.74,
+        "b": 15.19
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "olive",
+        "skinType": "sensitive",
+        "budgetMax": 130000
+      },
+      "relevantCodes": [
+        "LB-F2-10",
+        "LB-C1-06",
+        "VS-F2-03",
+        "NS-F1-08",
+        "NS-C1-04",
+        "AC-F2-01",
+        "PB-F1-09",
+        "VS-F2-04",
+        "NS-F1-09",
+        "VS-F1-04"
+      ]
+    },
+    {
+      "id": "profile-033",
+      "trueDepth": 3,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 65.76,
+        "a": 4.59,
+        "b": 16.15
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "olive",
+        "skinType": "oily",
+        "budgetMax": 170000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "AC-F2-01",
+        "PB-F1-09",
+        "LB-F1-13",
+        "LB-F2-10",
+        "VS-F2-08",
+        "AC-F1-07",
+        "NS-F1-13",
+        "VS-F1-04",
+        "LB-C1-06",
+        "VS-F2-03",
+        "NS-C1-04",
+        "LB-F1-05",
+        "LB-F2-01"
+      ]
+    },
+    {
+      "id": "profile-034",
+      "trueDepth": 4,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 56.92,
+        "a": 3.53,
+        "b": 16.52
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "olive",
+        "skinType": "oily",
+        "budgetMax": 590000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "VS-F1-12",
+        "LB-F1-15",
+        "AC-F1-14",
+        "LB-F2-01",
+        "LB-F1-07",
+        "NS-F1-13",
+        "PB-C1-02"
+      ]
+    },
+    {
+      "id": "profile-035",
+      "trueDepth": 5,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 51.59,
+        "a": 3.57,
+        "b": 17
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "olive",
+        "skinType": "sensitive",
+        "budgetMax": 570000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "PB-C1-02",
+        "VS-F2-06",
+        "AC-F2-05",
+        "VS-F1-12",
+        "LB-F2-06",
+        "VS-F1-08",
+        "PB-F1-14",
+        "LB-F2-07"
+      ]
+    },
+    {
+      "id": "profile-036",
+      "trueDepth": 6,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 45.87,
+        "a": 4.72,
+        "b": 17.31
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "olive",
+        "skinType": "dry",
+        "budgetMax": 500000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "VS-F1-08",
+        "PB-F1-14",
+        "PB-F2-01",
+        "AC-F2-05",
+        "VS-F1-05",
+        "AC-F2-08",
+        "VS-F2-06",
+        "NS-F1-12"
+      ]
+    },
+    {
+      "id": "profile-037",
+      "trueDepth": 7,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 40.36,
+        "a": 4.1,
+        "b": 16.56
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "olive",
+        "skinType": "sensitive",
+        "budgetMax": 580000
+      },
+      "relevantCodes": [
+        "NS-F1-12",
+        "LB-F1-09",
+        "AC-F2-10",
+        "VS-F2-10",
+        "AC-F2-08",
+        "PB-F2-01",
+        "PB-F1-03",
+        "LB-F2-09",
+        "LB-F1-08",
+        "VS-F1-05",
+        "PB-F1-11",
+        "PB-F1-02",
+        "VS-F1-08"
+      ]
+    },
+    {
+      "id": "profile-038",
+      "trueDepth": 8,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 32.15,
+        "a": 4.26,
+        "b": 16.5
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "olive",
+        "skinType": "dry",
+        "budgetMax": 540000
+      },
+      "relevantCodes": [
+        "VS-C1-04",
+        "VS-F1-01",
+        "VS-F2-02",
+        "NS-F1-11",
+        "VS-F1-11",
+        "NS-F2-04"
+      ]
+    },
+    {
+      "id": "profile-039",
+      "trueDepth": 9,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 26.13,
+        "a": 3.68,
+        "b": 16.1
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "olive",
+        "skinType": "normal",
+        "budgetMax": 530000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "VS-F1-11",
+        "NS-F2-04",
+        "NS-C1-02",
+        "VS-F2-02",
+        "PB-C1-05"
+      ]
+    },
+    {
+      "id": "profile-040",
+      "trueDepth": 10,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 19.19,
+        "a": 4.92,
+        "b": 15.96
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "olive",
+        "skinType": "normal",
+        "budgetMax": 460000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "PB-C1-05",
+        "PB-F1-12",
+        "VS-F1-13",
+        "AC-C1-01",
+        "VS-F1-03"
+      ]
+    },
+    {
+      "id": "profile-041",
+      "trueDepth": 1,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 79.39,
+        "a": 8.81,
+        "b": 20.13
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "neutral",
+        "skinType": "normal",
+        "budgetMax": 540000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "VS-F1-09",
+        "NS-F2-05",
+        "PB-F1-05",
+        "LB-F1-12",
+        "PB-F2-10",
+        "AC-F2-02",
+        "VS-C1-02",
+        "AC-F1-12",
+        "PB-F1-13",
+        "LB-C1-02",
+        "AC-F1-06"
+      ]
+    },
+    {
+      "id": "profile-042",
+      "trueDepth": 2,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 71.33,
+        "a": 8.23,
+        "b": 20.65
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "cool",
+        "skinType": "oily",
+        "budgetMax": 130000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-F2-03",
+        "PB-F1-01",
+        "LB-F1-01",
+        "NS-F1-07",
+        "NS-C1-03"
+      ]
+    },
+    {
+      "id": "profile-043",
+      "trueDepth": 3,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 66.43,
+        "a": 8.68,
+        "b": 20.55
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "warm",
+        "skinType": "dry",
+        "budgetMax": 440000
+      },
+      "relevantCodes": [
+        "VS-C1-01",
+        "LB-F2-05",
+        "NS-F2-03",
+        "NS-F1-07",
+        "PB-F1-01",
+        "PB-F1-09"
+      ]
+    },
+    {
+      "id": "profile-044",
+      "trueDepth": 4,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 59.18,
+        "a": 8.82,
+        "b": 21.16
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "neutral",
+        "skinType": "combination",
+        "budgetMax": 200000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "LB-F2-04",
+        "VS-F1-14",
+        "VS-C1-03",
+        "AC-C1-03",
+        "AC-F2-07",
+        "VS-C1-01",
+        "PB-F1-07",
+        "NS-F1-05"
+      ]
+    },
+    {
+      "id": "profile-045",
+      "trueDepth": 5,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 51.28,
+        "a": 8.44,
+        "b": 20.06
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "warm",
+        "skinType": "normal",
+        "budgetMax": 140000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "VS-C1-07",
+        "AC-F2-09",
+        "PB-F2-06",
+        "PB-C1-01",
+        "NS-F1-05",
+        "PB-F1-07",
+        "AC-C1-05",
+        "LB-F2-06",
+        "LB-F1-14",
+        "AC-C1-02",
+        "AC-F2-07",
+        "VS-F1-14"
+      ]
+    },
+    {
+      "id": "profile-046",
+      "trueDepth": 6,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 47.47,
+        "a": 7.23,
+        "b": 18.68
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "warm",
+        "skinType": "sensitive",
+        "budgetMax": 200000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "AC-C1-05",
+        "LB-F1-14",
+        "AC-C1-02",
+        "LB-F1-02",
+        "AC-F1-08",
+        "PB-F2-06",
+        "VS-C1-07",
+        "AC-F1-09",
+        "AC-F2-09"
+      ]
+    },
+    {
+      "id": "profile-047",
+      "trueDepth": 7,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 40.72,
+        "a": 7.68,
+        "b": 20.45
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "warm",
+        "skinType": "dry",
+        "budgetMax": 280000
+      },
+      "relevantCodes": [
+        "PB-F1-08",
+        "AC-F1-08",
+        "LB-F1-02",
+        "NS-C1-05",
+        "AC-F1-09",
+        "LB-F2-09",
+        "PB-F1-03",
+        "PB-F1-11",
+        "PB-F1-02",
+        "LB-F1-14",
+        "LB-F1-08",
+        "AC-C1-02"
+      ]
+    },
+    {
+      "id": "profile-048",
+      "trueDepth": 8,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 32.94,
+        "a": 7.28,
+        "b": 18.75
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "warm",
+        "skinType": "normal",
+        "budgetMax": 530000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-F1-04",
+        "PB-C1-06",
+        "NS-F2-07",
+        "VS-F2-01",
+        "AC-C1-04",
+        "NS-F2-02",
+        "AC-F2-06",
+        "NS-C1-05"
+      ]
+    },
+    {
+      "id": "profile-049",
+      "trueDepth": 9,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 28.29,
+        "a": 7.35,
+        "b": 18.94
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "warm",
+        "skinType": "normal",
+        "budgetMax": 190000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "VS-F1-02",
+        "NS-F1-04",
+        "PB-F2-08",
+        "NS-F2-10",
+        "NS-C1-02",
+        "PB-C1-06",
+        "PB-F1-10",
+        "AC-C1-04",
+        "NS-F2-07",
+        "NS-F2-02",
+        "VS-F2-01"
+      ]
+    },
+    {
+      "id": "profile-050",
+      "trueDepth": 10,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 18.58,
+        "a": 8.32,
+        "b": 20.31
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "warm",
+        "skinType": "combination",
+        "budgetMax": 560000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "PB-C1-03",
+        "VS-F2-07",
+        "AC-F1-02",
+        "PB-F1-12",
+        "NS-C1-06",
+        "VS-F1-06",
+        "AC-C1-01"
+      ]
+    },
+    {
+      "id": "profile-051",
+      "trueDepth": 1,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 76.2,
+        "a": 12.92,
+        "b": 8.24
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "cool",
+        "skinType": "normal",
+        "budgetMax": 450000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "LB-F2-03",
+        "NS-F1-10",
+        "LB-F1-11",
+        "AC-F1-13"
+      ]
+    },
+    {
+      "id": "profile-052",
+      "trueDepth": 2,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 73.01,
+        "a": 11.91,
+        "b": 7.05
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "cool",
+        "skinType": "sensitive",
+        "budgetMax": 180000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "LB-F2-03",
+        "AC-F1-13",
+        "VS-C1-05",
+        "NS-F1-02",
+        "LB-F1-11",
+        "NS-F1-10"
+      ]
+    },
+    {
+      "id": "profile-053",
+      "trueDepth": 3,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 63.67,
+        "a": 12.99,
+        "b": 7.13
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "cool",
+        "skinType": "combination",
+        "budgetMax": 400000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-C1-01",
+        "NS-F2-09",
+        "AC-F1-10",
+        "VS-F1-07",
+        "PB-F2-04",
+        "VS-C1-06",
+        "LB-C1-03",
+        "NS-F1-02"
+      ]
+    },
+    {
+      "id": "profile-054",
+      "trueDepth": 4,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 57.31,
+        "a": 12.96,
+        "b": 8.99
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "cool",
+        "skinType": "normal",
+        "budgetMax": 350000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "VS-F2-05",
+        "PB-C1-04",
+        "AC-F2-03",
+        "NS-C1-01",
+        "NS-F1-14",
+        "LB-C1-03",
+        "NS-F2-09"
+      ]
+    },
+    {
+      "id": "profile-055",
+      "trueDepth": 5,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 52.18,
+        "a": 11.5,
+        "b": 8
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "cool",
+        "skinType": "dry",
+        "budgetMax": 300000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "AC-F2-03",
+        "NS-C1-01",
+        "PB-F2-02",
+        "VS-F2-05",
+        "PB-C1-04",
+        "LB-F2-11",
+        "LB-F2-02"
+      ]
+    },
+    {
+      "id": "profile-056",
+      "trueDepth": 6,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 43.96,
+        "a": 12.33,
+        "b": 6.69
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "cool",
+        "skinType": "sensitive",
+        "budgetMax": 420000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "AC-F1-05",
+        "LB-C1-05",
+        "NS-F2-08",
+        "LB-F1-03"
+      ]
+    },
+    {
+      "id": "profile-057",
+      "trueDepth": 7,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 39.71,
+        "a": 12.1,
+        "b": 7.94
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "cool",
+        "skinType": "combination",
+        "budgetMax": 310000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "NS-F2-08",
+        "LB-F1-03",
+        "PB-F2-07",
+        "AC-F1-05",
+        "LB-C1-05"
+      ]
+    },
+    {
+      "id": "profile-058",
+      "trueDepth": 8,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 33.75,
+        "a": 11.01,
+        "b": 8.57
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "cool",
+        "skinType": "dry",
+        "budgetMax": 560000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "PB-F2-05",
+        "PB-F1-04",
+        "PB-F1-06",
+        "LB-F1-03",
+        "AC-F2-06"
+      ]
+    },
+    {
+      "id": "profile-059",
+      "trueDepth": 9,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 28.09,
+        "a": 11.92,
+        "b": 6.64
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "cool",
+        "skinType": "combination",
+        "budgetMax": 310000
+      },
+      "relevantCodes": [
+        "NS-F1-01",
+        "NS-F1-06",
+        "NS-F2-01",
+        "PB-F1-06",
+        "VS-F1-10",
+        "PB-F2-05",
+        "AC-F2-04",
+        "VS-F2-09",
+        "AC-F1-01",
+        "AC-F1-03"
+      ]
+    },
+    {
+      "id": "profile-060",
+      "trueDepth": 10,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 18.53,
+        "a": 12.43,
+        "b": 8.29
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "cool",
+        "skinType": "oily",
+        "budgetMax": 330000
+      },
+      "relevantCodes": [
+        "AC-F1-11",
+        "AC-F1-04",
+        "NS-F2-06",
+        "AC-C1-06"
+      ]
+    },
+    {
+      "id": "profile-061",
+      "trueDepth": 1,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 76.25,
+        "a": 9.03,
+        "b": 13.96
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "neutral",
+        "skinType": "sensitive",
+        "budgetMax": 400000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-F1-04",
+        "VS-F2-04"
+      ]
+    },
+    {
+      "id": "profile-062",
+      "trueDepth": 2,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 73.5,
+        "a": 9.96,
+        "b": 15.4
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "neutral",
+        "skinType": "oily",
+        "budgetMax": 500000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "VS-F2-04",
+        "LB-F1-04",
+        "LB-F1-06"
+      ]
+    },
+    {
+      "id": "profile-063",
+      "trueDepth": 3,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 67.09,
+        "a": 8.07,
+        "b": 13.97
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "neutral",
+        "skinType": "dry",
+        "budgetMax": 480000
+      },
+      "relevantCodes": [
+        "PB-F1-09",
+        "VS-F2-08",
+        "LB-F1-05",
+        "VS-F1-04",
+        "LB-C1-04",
+        "AC-F1-07",
+        "VS-F2-04",
+        "LB-F1-06",
+        "NS-F1-09"
+      ]
+    },
+    {
+      "id": "profile-064",
+      "trueDepth": 4,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 58.5,
+        "a": 9.85,
+        "b": 14.47
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "neutral",
+        "skinType": "oily",
+        "budgetMax": 460000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "PB-F2-09",
+        "NS-F1-14",
+        "LB-F2-06"
+      ]
+    },
+    {
+      "id": "profile-065",
+      "trueDepth": 5,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 51.2,
+        "a": 9.24,
+        "b": 13.62
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "neutral",
+        "skinType": "normal",
+        "budgetMax": 290000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-F2-02",
+        "LB-F2-07",
+        "LB-F2-11",
+        "LB-F2-06",
+        "LB-F2-08"
+      ]
+    },
+    {
+      "id": "profile-066",
+      "trueDepth": 6,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 43.86,
+        "a": 9.37,
+        "b": 15.13
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "neutral",
+        "skinType": "dry",
+        "budgetMax": 320000
+      },
+      "relevantCodes": [
+        "PB-F1-11",
+        "LB-F2-08",
+        "LB-F2-09",
+        "PB-F1-02",
+        "PB-F1-03",
+        "LB-F1-08"
+      ]
+    },
+    {
+      "id": "profile-067",
+      "trueDepth": 7,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 39.88,
+        "a": 8.63,
+        "b": 13.89
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "neutral",
+        "skinType": "combination",
+        "budgetMax": 170000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "LB-F1-08",
+        "PB-F1-03",
+        "LB-F2-09",
+        "PB-F1-02",
+        "PB-F1-11",
+        "AC-F2-06"
+      ]
+    },
+    {
+      "id": "profile-068",
+      "trueDepth": 8,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 33.5,
+        "a": 9.59,
+        "b": 13.8
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "neutral",
+        "skinType": "combination",
+        "budgetMax": 280000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "AC-F2-06",
+        "NS-F2-07",
+        "NS-F2-02",
+        "LB-F1-08"
+      ]
+    },
+    {
+      "id": "profile-069",
+      "trueDepth": 9,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 28.39,
+        "a": 8.36,
+        "b": 14.54
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "neutral",
+        "skinType": "normal",
+        "budgetMax": 360000
+      },
+      "relevantCodes": [
+        "NS-C1-02",
+        "NS-F2-02",
+        "NS-F2-10",
+        "NS-F2-07"
+      ]
+    },
+    {
+      "id": "profile-070",
+      "trueDepth": 10,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 21.13,
+        "a": 8,
+        "b": 12.68
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "warm",
+        "skinType": "oily",
+        "budgetMax": 350000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "VS-F1-13",
+        "VS-F1-03",
+        "AC-C1-01",
+        "NS-C1-02",
+        "PB-F1-12"
+      ]
+    },
+    {
+      "id": "profile-071",
+      "trueDepth": 1,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 78.54,
+        "a": 3,
+        "b": 15.72
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "olive",
+        "skinType": "normal",
+        "budgetMax": 180000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "NS-F1-03",
+        "PB-F2-03",
+        "LB-F1-10"
+      ]
+    },
+    {
+      "id": "profile-072",
+      "trueDepth": 2,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 69.76,
+        "a": 4.25,
+        "b": 16.27
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "olive",
+        "skinType": "combination",
+        "budgetMax": 300000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "LB-F2-10",
+        "LB-C1-06",
+        "VS-F2-03",
+        "NS-F1-08",
+        "NS-C1-04",
+        "AC-F2-01",
+        "PB-F1-09",
+        "VS-F2-04"
+      ]
+    },
+    {
+      "id": "profile-073",
+      "trueDepth": 3,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 65.48,
+        "a": 3.39,
+        "b": 14.91
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "olive",
+        "skinType": "sensitive",
+        "budgetMax": 230000
+      },
+      "relevantCodes": [
+        "AC-F2-01",
+        "LB-F1-13",
+        "PB-F1-09",
+        "LB-F2-10",
+        "NS-F1-13",
+        "AC-F1-07",
+        "VS-F2-08",
+        "NS-C1-04",
+        "VS-F1-04",
+        "LB-C1-06",
+        "VS-F2-03"
+      ]
+    },
+    {
+      "id": "profile-074",
+      "trueDepth": 4,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 58.4,
+        "a": 4.19,
+        "b": 15.51
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "olive",
+        "skinType": "normal",
+        "budgetMax": 540000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "LB-F1-15",
+        "LB-F1-07",
+        "VS-F1-12",
+        "LB-F2-01",
+        "AC-F1-14",
+        "NS-F1-13",
+        "LB-F1-13",
+        "PB-F2-09"
+      ]
+    },
+    {
+      "id": "profile-075",
+      "trueDepth": 5,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 53.88,
+        "a": 4.02,
+        "b": 17.25
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "olive",
+        "skinType": "combination",
+        "budgetMax": 590000
+      },
+      "relevantCodes": [
+        "PB-C1-02",
+        "VS-F1-12",
+        "VS-F2-06",
+        "AC-F1-14",
+        "LB-F2-06",
+        "LB-F1-15"
+      ]
+    },
+    {
+      "id": "profile-076",
+      "trueDepth": 6,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 43.88,
+        "a": 4.3,
+        "b": 16.31
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "olive",
+        "skinType": "dry",
+        "budgetMax": 580000
+      },
+      "relevantCodes": [
+        "AC-F2-08",
+        "PB-F2-01",
+        "VS-F1-05",
+        "NS-F1-12",
+        "PB-F1-14",
+        "VS-F1-08",
+        "AC-F2-05",
+        "LB-F1-09",
+        "AC-F2-10",
+        "VS-F2-10"
+      ]
+    },
+    {
+      "id": "profile-077",
+      "trueDepth": 7,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 38.59,
+        "a": 4.02,
+        "b": 15.67
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "olive",
+        "skinType": "dry",
+        "budgetMax": 410000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "AC-F2-10",
+        "LB-F1-09",
+        "VS-F2-10",
+        "NS-F1-12",
+        "PB-F1-03",
+        "AC-F2-08",
+        "LB-F1-08",
+        "LB-F2-09",
+        "VS-C1-04",
+        "PB-F1-02",
+        "NS-F1-11"
+      ]
+    },
+    {
+      "id": "profile-078",
+      "trueDepth": 8,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 32.38,
+        "a": 3.89,
+        "b": 15.03
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "olive",
+        "skinType": "combination",
+        "budgetMax": 420000
+      },
+      "relevantCodes": [
+        "VS-C1-04",
+        "VS-F1-01",
+        "VS-F2-02",
+        "NS-F1-11",
+        "VS-F1-11",
+        "NS-F2-04"
+      ]
+    },
+    {
+      "id": "profile-079",
+      "trueDepth": 9,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 26.83,
+        "a": 4.71,
+        "b": 15.83
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "olive",
+        "skinType": "normal",
+        "budgetMax": 390000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "VS-F1-11",
+        "NS-F2-04",
+        "NS-C1-02",
+        "VS-F2-02"
+      ]
+    },
+    {
+      "id": "profile-080",
+      "trueDepth": 10,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 19.68,
+        "a": 3.35,
+        "b": 14.52
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "olive",
+        "skinType": "oily",
+        "budgetMax": 250000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "PB-C1-05"
+      ]
+    },
+    {
+      "id": "profile-081",
+      "trueDepth": 1,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 78.6,
+        "a": 7.56,
+        "b": 18.63
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "warm",
+        "skinType": "normal",
+        "budgetMax": 150000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "PB-F1-05",
+        "VS-F1-09",
+        "LB-F1-12",
+        "PB-F2-10",
+        "AC-F1-12",
+        "AC-F2-02",
+        "NS-F2-05",
+        "VS-C1-02",
+        "PB-F1-13",
+        "LB-C1-02",
+        "AC-F1-06",
+        "LB-F1-01"
+      ]
+    },
+    {
+      "id": "profile-082",
+      "trueDepth": 2,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 70.68,
+        "a": 8.24,
+        "b": 19.52
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "warm",
+        "skinType": "sensitive",
+        "budgetMax": 320000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "NS-F2-03",
+        "PB-F1-01",
+        "NS-F1-07",
+        "LB-F1-01",
+        "NS-C1-03",
+        "LB-F2-05"
+      ]
+    },
+    {
+      "id": "profile-083",
+      "trueDepth": 3,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 63.92,
+        "a": 7.69,
+        "b": 21.15
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "warm",
+        "skinType": "oily",
+        "budgetMax": 320000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "VS-C1-01",
+        "LB-F2-05",
+        "LB-F2-04"
+      ]
+    },
+    {
+      "id": "profile-084",
+      "trueDepth": 4,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 59.13,
+        "a": 8.5,
+        "b": 21.32
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "warm",
+        "skinType": "sensitive",
+        "budgetMax": 160000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-F2-04",
+        "VS-C1-03",
+        "VS-F1-14",
+        "AC-C1-03",
+        "AC-F2-07",
+        "VS-C1-01",
+        "PB-F1-07",
+        "NS-F1-05",
+        "PB-C1-01"
+      ]
+    },
+    {
+      "id": "profile-085",
+      "trueDepth": 5,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 50.94,
+        "a": 7.07,
+        "b": 21.07
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "warm",
+        "skinType": "sensitive",
+        "budgetMax": 390000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "PB-F2-06",
+        "VS-C1-07",
+        "AC-F2-09",
+        "PB-C1-01",
+        "NS-F1-05",
+        "AC-C1-05",
+        "PB-F1-07",
+        "AC-C1-02",
+        "LB-F1-14",
+        "VS-F1-14"
+      ]
+    },
+    {
+      "id": "profile-086",
+      "trueDepth": 6,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 46.5,
+        "a": 8.05,
+        "b": 21.2
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "cool",
+        "skinType": "dry",
+        "budgetMax": 560000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "AC-C1-02",
+        "LB-F1-14",
+        "LB-F1-02",
+        "AC-C1-05",
+        "AC-F1-09",
+        "AC-F1-08",
+        "PB-F2-06",
+        "VS-C1-07",
+        "AC-F2-09"
+      ]
+    },
+    {
+      "id": "profile-087",
+      "trueDepth": 7,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 39.5,
+        "a": 7.88,
+        "b": 19.47
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "warm",
+        "skinType": "sensitive",
+        "budgetMax": 420000
+      },
+      "relevantCodes": [
+        "PB-F1-08",
+        "PB-F1-03",
+        "NS-C1-05",
+        "LB-F2-09",
+        "PB-F1-02",
+        "PB-F1-11",
+        "LB-F1-08",
+        "AC-F1-08",
+        "LB-F1-02"
+      ]
+    },
+    {
+      "id": "profile-088",
+      "trueDepth": 8,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 31.87,
+        "a": 8.18,
+        "b": 19.98
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "warm",
+        "skinType": "combination",
+        "budgetMax": 380000
+      },
+      "relevantCodes": [
+        "NS-F1-04",
+        "PB-C1-06",
+        "AC-C1-04",
+        "VS-F2-01",
+        "NS-F2-07",
+        "VS-F1-02",
+        "NS-F2-02"
+      ]
+    },
+    {
+      "id": "profile-089",
+      "trueDepth": 9,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 25.37,
+        "a": 7.86,
+        "b": 18.63
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "neutral",
+        "skinType": "combination",
+        "budgetMax": 480000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "PB-F2-08",
+        "VS-F1-02",
+        "NS-F2-10",
+        "NS-C1-02",
+        "PB-F1-10",
+        "VS-F1-13",
+        "AC-F1-02",
+        "NS-C1-06",
+        "VS-F2-07",
+        "PB-C1-03"
+      ]
+    },
+    {
+      "id": "profile-090",
+      "trueDepth": 10,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 19.56,
+        "a": 8.99,
+        "b": 20.68
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "warm",
+        "skinType": "dry",
+        "budgetMax": 470000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "PB-C1-03",
+        "VS-F2-07",
+        "AC-F1-02",
+        "NS-C1-06",
+        "PB-F1-12",
+        "VS-F1-06",
+        "AC-C1-01",
+        "PB-F2-08",
+        "VS-F1-13"
+      ]
+    },
+    {
+      "id": "profile-091",
+      "trueDepth": 1,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 77.06,
+        "a": 11.23,
+        "b": 9.03
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "olive",
+        "skinType": "normal",
+        "budgetMax": 100000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "NS-F1-10",
+        "LB-F2-03",
+        "LB-F1-11",
+        "LB-F1-04"
+      ]
+    },
+    {
+      "id": "profile-092",
+      "trueDepth": 2,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 69.82,
+        "a": 12.24,
+        "b": 9.13
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "cool",
+        "skinType": "combination",
+        "budgetMax": 590000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-F1-02",
+        "VS-C1-05",
+        "VS-C1-06",
+        "LB-F1-06",
+        "VS-F1-07",
+        "LB-F2-03",
+        "AC-F1-13",
+        "NS-F1-09",
+        "LB-C1-04",
+        "LB-F1-05",
+        "AC-F1-10",
+        "VS-F2-04",
+        "PB-F2-04"
+      ]
+    },
+    {
+      "id": "profile-093",
+      "trueDepth": 3,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 63.2,
+        "a": 11.79,
+        "b": 6.66
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "cool",
+        "skinType": "oily",
+        "budgetMax": 290000
+      },
+      "relevantCodes": [
+        "LB-C1-01",
+        "AC-F1-10",
+        "NS-F2-09",
+        "PB-F2-04",
+        "VS-F1-07",
+        "LB-C1-03",
+        "VS-C1-06",
+        "PB-C1-04"
+      ]
+    },
+    {
+      "id": "profile-094",
+      "trueDepth": 4,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 59.74,
+        "a": 11.46,
+        "b": 6.87
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "cool",
+        "skinType": "sensitive",
+        "budgetMax": 590000
+      },
+      "relevantCodes": [
+        "LB-C1-03",
+        "PB-C1-04",
+        "VS-F2-05",
+        "NS-F2-09",
+        "LB-C1-01",
+        "AC-F1-10",
+        "AC-F2-03",
+        "PB-F2-04"
+      ]
+    },
+    {
+      "id": "profile-095",
+      "trueDepth": 5,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 51.22,
+        "a": 12.41,
+        "b": 8.03
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "cool",
+        "skinType": "sensitive",
+        "budgetMax": 80000
+      },
+      "relevantCodes": [
+        "PB-F2-02",
+        "NS-C1-01",
+        "AC-F2-03",
+        "VS-F2-05",
+        "LB-F2-02"
+      ]
+    },
+    {
+      "id": "profile-096",
+      "trueDepth": 6,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 47.53,
+        "a": 11.45,
+        "b": 6.91
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "cool",
+        "skinType": "oily",
+        "budgetMax": 410000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-C1-05",
+        "AC-F1-05",
+        "PB-F2-02"
+      ]
+    },
+    {
+      "id": "profile-097",
+      "trueDepth": 7,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 40.11,
+        "a": 12.59,
+        "b": 6.54
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "cool",
+        "skinType": "dry",
+        "budgetMax": 350000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "NS-F2-08",
+        "LB-F1-03",
+        "AC-F1-05",
+        "PB-F2-07",
+        "LB-C1-05"
+      ]
+    },
+    {
+      "id": "profile-098",
+      "trueDepth": 8,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 32.02,
+        "a": 12.8,
+        "b": 9.48
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "cool",
+        "skinType": "sensitive",
+        "budgetMax": 100000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "PB-F1-06",
+        "PB-F2-05",
+        "PB-F1-04",
+        "NS-F1-01",
+        "NS-F2-01",
+        "AC-F1-01",
+        "VS-F1-10"
+      ]
+    },
+    {
+      "id": "profile-099",
+      "trueDepth": 9,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 28.18,
+        "a": 11.67,
+        "b": 9.36
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "cool",
+        "skinType": "dry",
+        "budgetMax": 160000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-F1-01",
+        "NS-F2-01",
+        "VS-F1-10",
+        "AC-F2-04",
+        "AC-F1-01",
+        "PB-F1-06",
+        "VS-F2-09",
+        "NS-F1-06",
+        "AC-F1-03",
+        "PB-F2-05",
+        "PB-F1-04"
+      ]
+    },
+    {
+      "id": "profile-100",
+      "trueDepth": 10,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 18.32,
+        "a": 12.28,
+        "b": 8.13
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "cool",
+        "skinType": "oily",
+        "budgetMax": 390000
+      },
+      "relevantCodes": [
+        "AC-F1-11",
+        "AC-F1-04",
+        "NS-F2-06",
+        "AC-C1-06"
+      ]
+    },
+    {
+      "id": "profile-101",
+      "trueDepth": 1,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 78.74,
+        "a": 9.25,
+        "b": 13.75
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "neutral",
+        "skinType": "oily",
+        "budgetMax": 300000
+      },
+      "relevantCodes": [
+        "LB-F1-04"
+      ]
+    },
+    {
+      "id": "profile-102",
+      "trueDepth": 2,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 70.36,
+        "a": 8.46,
+        "b": 14.32
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "neutral",
+        "skinType": "combination",
+        "budgetMax": 300000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "VS-F2-04",
+        "LB-F1-06",
+        "NS-F1-09",
+        "LB-F1-05",
+        "PB-F1-09",
+        "VS-F1-04",
+        "LB-C1-04",
+        "VS-F2-08",
+        "AC-F1-07",
+        "LB-F1-04"
+      ]
+    },
+    {
+      "id": "profile-103",
+      "trueDepth": 3,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 64.84,
+        "a": 9.45,
+        "b": 12.74
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "neutral",
+        "skinType": "sensitive",
+        "budgetMax": 420000
+      },
+      "relevantCodes": [
+        "VS-F2-08",
+        "LB-C1-04",
+        "AC-F1-07",
+        "LB-F1-05",
+        "VS-F1-04",
+        "PB-F1-09",
+        "LB-F1-06",
+        "PB-F2-09",
+        "NS-F1-09",
+        "VS-F2-04"
+      ]
+    },
+    {
+      "id": "profile-104",
+      "trueDepth": 4,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 58.62,
+        "a": 9.56,
+        "b": 12.94
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "neutral",
+        "skinType": "oily",
+        "budgetMax": 290000
+      },
+      "relevantCodes": [
+        "PB-F2-09",
+        "NS-F1-14"
+      ]
+    },
+    {
+      "id": "profile-105",
+      "trueDepth": 5,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 53.93,
+        "a": 8.87,
+        "b": 15.27
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "cool",
+        "skinType": "dry",
+        "budgetMax": 530000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "LB-F2-06",
+        "LB-F2-02",
+        "LB-F2-11",
+        "LB-F2-07",
+        "NS-F1-14",
+        "PB-F2-09"
+      ]
+    },
+    {
+      "id": "profile-106",
+      "trueDepth": 6,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 46.99,
+        "a": 8.69,
+        "b": 14.67
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "neutral",
+        "skinType": "sensitive",
+        "budgetMax": 110000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-F2-08",
+        "LB-F2-07",
+        "LB-F2-02",
+        "LB-F2-11"
+      ]
+    },
+    {
+      "id": "profile-107",
+      "trueDepth": 7,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 39.2,
+        "a": 8.59,
+        "b": 13.3
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "neutral",
+        "skinType": "oily",
+        "budgetMax": 190000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-F1-08",
+        "PB-F1-03",
+        "PB-F1-02",
+        "LB-F2-09",
+        "PB-F1-11",
+        "AC-F2-06"
+      ]
+    },
+    {
+      "id": "profile-108",
+      "trueDepth": 8,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 31.54,
+        "a": 8.51,
+        "b": 12.61
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "olive",
+        "skinType": "combination",
+        "budgetMax": 370000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-F2-02",
+        "AC-F2-06",
+        "NS-F2-07",
+        "NS-C1-02"
+      ]
+    },
+    {
+      "id": "profile-109",
+      "trueDepth": 9,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 27.05,
+        "a": 9.18,
+        "b": 13.4
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "neutral",
+        "skinType": "normal",
+        "budgetMax": 460000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-C1-02",
+        "NS-F2-10",
+        "NS-F2-02",
+        "VS-F1-13"
+      ]
+    },
+    {
+      "id": "profile-110",
+      "trueDepth": 10,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 19.51,
+        "a": 9.2,
+        "b": 15.45
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "neutral",
+        "skinType": "normal",
+        "budgetMax": 230000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "AC-C1-01",
+        "VS-F1-03",
+        "VS-F1-13",
+        "PB-F1-12"
+      ]
+    },
+    {
+      "id": "profile-111",
+      "trueDepth": 1,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 76.76,
+        "a": 4.29,
+        "b": 16.87
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "olive",
+        "skinType": "sensitive",
+        "budgetMax": 530000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "NS-F1-03",
+        "LB-F1-10",
+        "PB-F2-03",
+        "NS-F1-08",
+        "LB-F1-04"
+      ]
+    },
+    {
+      "id": "profile-112",
+      "trueDepth": 2,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 71.59,
+        "a": 3.78,
+        "b": 17.07
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "olive",
+        "skinType": "oily",
+        "budgetMax": 90000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "NS-F1-08",
+        "LB-F2-10",
+        "LB-C1-06",
+        "VS-F2-03",
+        "NS-C1-04"
+      ]
+    },
+    {
+      "id": "profile-113",
+      "trueDepth": 3,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 63.79,
+        "a": 3.48,
+        "b": 15.02
+      },
+      "quizInput": {
+        "depth": 3,
+        "undertone": "olive",
+        "skinType": "normal",
+        "budgetMax": 330000
+      },
+      "relevantCodes": [
+        "LB-F1-13",
+        "AC-F2-01",
+        "NS-F1-13",
+        "LB-F2-01",
+        "LB-F1-07",
+        "PB-F1-09",
+        "AC-F1-07",
+        "VS-F2-08"
+      ]
+    },
+    {
+      "id": "profile-114",
+      "trueDepth": 4,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 59.92,
+        "a": 3.53,
+        "b": 16.97
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "olive",
+        "skinType": "normal",
+        "budgetMax": 110000
+      },
+      "relevantCodes": [
+        "LB-F2-01",
+        "NS-F1-13",
+        "LB-F1-07",
+        "LB-F1-15",
+        "VS-F1-12",
+        "AC-F1-14",
+        "LB-F1-13",
+        "AC-F2-01"
+      ]
+    },
+    {
+      "id": "profile-115",
+      "trueDepth": 5,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 53.8,
+        "a": 3.98,
+        "b": 15.26
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "olive",
+        "skinType": "sensitive",
+        "budgetMax": 220000
+      },
+      "relevantCodes": [
+        "PB-C1-02",
+        "VS-F1-12",
+        "AC-F1-14",
+        "LB-F1-15",
+        "VS-F2-06",
+        "LB-F2-06",
+        "LB-F2-11",
+        "LB-F1-07",
+        "LB-F2-07"
+      ]
+    },
+    {
+      "id": "profile-116",
+      "trueDepth": 6,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 46.31,
+        "a": 4.25,
+        "b": 16.04
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "olive",
+        "skinType": "sensitive",
+        "budgetMax": 580000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "PB-F1-14",
+        "VS-F1-05",
+        "AC-F2-05",
+        "PB-F2-01",
+        "VS-F1-08",
+        "AC-F2-08",
+        "VS-F2-06",
+        "NS-F1-12",
+        "PB-C1-02"
+      ]
+    },
+    {
+      "id": "profile-117",
+      "trueDepth": 7,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 40.86,
+        "a": 4.44,
+        "b": 17.01
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "olive",
+        "skinType": "combination",
+        "budgetMax": 280000
+      },
+      "relevantCodes": [
+        "NS-F1-12",
+        "LB-F1-09",
+        "VS-F2-10",
+        "AC-F2-10",
+        "AC-F2-08",
+        "PB-F2-01",
+        "PB-F1-03",
+        "LB-F2-09",
+        "VS-F1-05",
+        "LB-F1-08",
+        "VS-F1-08",
+        "PB-F1-11",
+        "PB-F1-14",
+        "PB-F1-02"
+      ]
+    },
+    {
+      "id": "profile-118",
+      "trueDepth": 8,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 32.56,
+        "a": 3.73,
+        "b": 16.1
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "olive",
+        "skinType": "combination",
+        "budgetMax": 580000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "VS-C1-04",
+        "VS-F1-01",
+        "VS-F2-02",
+        "NS-F1-11",
+        "VS-F1-11",
+        "NS-F2-04",
+        "AC-F2-10"
+      ]
+    },
+    {
+      "id": "profile-119",
+      "trueDepth": 9,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 25.27,
+        "a": 3.17,
+        "b": 17.13
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "olive",
+        "skinType": "dry",
+        "budgetMax": 420000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "VS-F1-11",
+        "NS-F2-04",
+        "PB-C1-05"
+      ]
+    },
+    {
+      "id": "profile-120",
+      "trueDepth": 10,
+      "trueUndertone": "olive",
+      "trueLab": {
+        "L": 18.87,
+        "a": 3.45,
+        "b": 17.19
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "olive",
+        "skinType": "normal",
+        "budgetMax": 280000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "PB-C1-05",
+        "PB-F1-12"
+      ]
+    },
+    {
+      "id": "profile-121",
+      "trueDepth": 1,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 78.31,
+        "a": 7.92,
+        "b": 20.28
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "warm",
+        "skinType": "combination",
+        "budgetMax": 330000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "VS-F1-09",
+        "NS-F2-05",
+        "VS-C1-02",
+        "LB-F1-12",
+        "PB-F1-05",
+        "PB-F2-10",
+        "AC-F1-12",
+        "AC-F2-02",
+        "PB-F1-13",
+        "LB-C1-02",
+        "AC-F1-06",
+        "LB-F1-01"
+      ]
+    },
+    {
+      "id": "profile-122",
+      "trueDepth": 2,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 70.43,
+        "a": 8.37,
+        "b": 20.93
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "cool",
+        "skinType": "sensitive",
+        "budgetMax": 170000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "NS-F2-03",
+        "PB-F1-01",
+        "LB-F1-01",
+        "NS-F1-07",
+        "NS-C1-03",
+        "LB-F2-05"
+      ]
+    },
+    {
+      "id": "profile-123",
+      "trueDepth": 3,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 65.24,
+        "a": 8.51,
+        "b": 19.34
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "olive",
+        "skinType": "dry",
+        "budgetMax": 330000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "VS-C1-01",
+        "LB-F2-05",
+        "PB-F1-09",
+        "LB-F2-04"
+      ]
+    },
+    {
+      "id": "profile-124",
+      "trueDepth": 4,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 58.92,
+        "a": 8.05,
+        "b": 21.02
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "cool",
+        "skinType": "normal",
+        "budgetMax": 510000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-F2-04",
+        "VS-C1-03",
+        "VS-F1-14",
+        "AC-C1-03",
+        "AC-F2-07",
+        "PB-F1-07",
+        "NS-F1-05",
+        "VS-C1-01",
+        "PB-C1-01"
+      ]
+    },
+    {
+      "id": "profile-125",
+      "trueDepth": 5,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 50.56,
+        "a": 7.54,
+        "b": 19.21
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "warm",
+        "skinType": "dry",
+        "budgetMax": 150000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "VS-C1-07",
+        "AC-F2-09",
+        "PB-F2-06",
+        "AC-C1-05",
+        "PB-C1-01",
+        "NS-F1-05",
+        "PB-F1-07",
+        "LB-F1-14",
+        "LB-F2-06",
+        "AC-C1-02",
+        "LB-F1-02"
+      ]
+    },
+    {
+      "id": "profile-126",
+      "trueDepth": 6,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 46.72,
+        "a": 8.47,
+        "b": 21.39
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "warm",
+        "skinType": "normal",
+        "budgetMax": 550000
+      },
+      "relevantCodes": [
+        "AC-C1-02",
+        "LB-F1-14",
+        "AC-F1-09",
+        "LB-F1-02",
+        "AC-C1-05",
+        "PB-F2-06",
+        "AC-F1-08",
+        "VS-C1-07",
+        "AC-F2-09"
+      ]
+    },
+    {
+      "id": "profile-127",
+      "trueDepth": 7,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 38.81,
+        "a": 7.39,
+        "b": 18.68
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "warm",
+        "skinType": "sensitive",
+        "budgetMax": 220000
+      },
+      "relevantCodes": [
+        "PB-F1-08",
+        "PB-F1-03",
+        "LB-F2-09",
+        "LB-F1-08",
+        "PB-F1-02",
+        "NS-C1-05",
+        "PB-F1-11",
+        "AC-F1-08"
+      ]
+    },
+    {
+      "id": "profile-128",
+      "trueDepth": 8,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 33.81,
+        "a": 8.96,
+        "b": 19.23
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "cool",
+        "skinType": "normal",
+        "budgetMax": 350000
+      },
+      "relevantCodes": [
+        "NS-F1-04",
+        "PB-C1-06",
+        "NS-F2-07",
+        "VS-F2-01",
+        "AC-C1-04",
+        "NS-F2-02",
+        "NS-C1-05",
+        "AC-F2-06",
+        "PB-F1-08"
+      ]
+    },
+    {
+      "id": "profile-129",
+      "trueDepth": 9,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 27.52,
+        "a": 8.5,
+        "b": 20.94
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "warm",
+        "skinType": "normal",
+        "budgetMax": 530000
+      },
+      "relevantCodes": [
+        "VS-F1-02",
+        "PB-F2-08",
+        "PB-F1-10",
+        "NS-F1-04",
+        "NS-F2-10",
+        "AC-C1-04",
+        "PB-C1-06",
+        "VS-F2-01"
+      ]
+    },
+    {
+      "id": "profile-130",
+      "trueDepth": 10,
+      "trueUndertone": "warm",
+      "trueLab": {
+        "L": 19.54,
+        "a": 8.11,
+        "b": 18.63
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "warm",
+        "skinType": "dry",
+        "budgetMax": 460000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "PB-F1-12",
+        "PB-C1-03",
+        "AC-F1-02",
+        "VS-F2-07",
+        "NS-C1-06",
+        "AC-C1-01",
+        "VS-F1-13",
+        "VS-F1-03",
+        "VS-F1-06"
+      ]
+    },
+    {
+      "id": "profile-131",
+      "trueDepth": 1,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 76.89,
+        "a": 12.56,
+        "b": 7.39
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "olive",
+        "skinType": "dry",
+        "budgetMax": 580000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-F1-10",
+        "LB-F1-11",
+        "LB-F2-03",
+        "AC-F1-13"
+      ]
+    },
+    {
+      "id": "profile-132",
+      "trueDepth": 2,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 73.15,
+        "a": 12.49,
+        "b": 7.18
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "neutral",
+        "skinType": "normal",
+        "budgetMax": 550000
+      },
+      "relevantCodes": [
+        "LB-F2-03",
+        "AC-F1-13",
+        "VS-C1-05",
+        "NS-F1-02",
+        "LB-F1-11",
+        "NS-F1-10"
+      ]
+    },
+    {
+      "id": "profile-133",
+      "trueDepth": 3,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 66.47,
+        "a": 12.39,
+        "b": 8.66
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "cool",
+        "skinType": "sensitive",
+        "budgetMax": 200000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "VS-F1-07",
+        "VS-C1-06",
+        "AC-F1-10",
+        "NS-F2-09",
+        "LB-C1-01",
+        "PB-F2-04",
+        "NS-F1-02",
+        "LB-C1-04",
+        "VS-C1-05",
+        "LB-F1-05",
+        "LB-F1-06",
+        "VS-F1-04"
+      ]
+    },
+    {
+      "id": "profile-134",
+      "trueDepth": 4,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 58.93,
+        "a": 12.64,
+        "b": 7.51
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "cool",
+        "skinType": "oily",
+        "budgetMax": 450000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "VS-F2-05",
+        "PB-C1-04",
+        "LB-C1-03",
+        "NS-F2-09",
+        "LB-C1-01",
+        "AC-F2-03",
+        "NS-F1-14"
+      ]
+    },
+    {
+      "id": "profile-135",
+      "trueDepth": 5,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 52.27,
+        "a": 12.77,
+        "b": 7.7
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "warm",
+        "skinType": "dry",
+        "budgetMax": 400000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "NS-C1-01",
+        "AC-F2-03",
+        "PB-F2-02",
+        "VS-F2-05",
+        "PB-C1-04"
+      ]
+    },
+    {
+      "id": "profile-136",
+      "trueDepth": 6,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 46.32,
+        "a": 12.75,
+        "b": 7.1
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "warm",
+        "skinType": "sensitive",
+        "budgetMax": 570000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "LB-C1-05",
+        "AC-F1-05",
+        "PB-F2-02"
+      ]
+    },
+    {
+      "id": "profile-137",
+      "trueDepth": 7,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 39.35,
+        "a": 11.67,
+        "b": 8.02
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "cool",
+        "skinType": "combination",
+        "budgetMax": 330000
+      },
+      "relevantCodes": [
+        "LB-F1-03",
+        "NS-F2-08",
+        "PB-F2-07",
+        "AC-F1-05",
+        "PB-F1-04",
+        "LB-C1-05"
+      ]
+    },
+    {
+      "id": "profile-138",
+      "trueDepth": 8,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 33.06,
+        "a": 11.13,
+        "b": 9.18
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "cool",
+        "skinType": "oily",
+        "budgetMax": 140000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "PB-F2-05",
+        "PB-F1-04",
+        "PB-F1-06",
+        "AC-F2-06",
+        "LB-F1-03"
+      ]
+    },
+    {
+      "id": "profile-139",
+      "trueDepth": 9,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 28.39,
+        "a": 11.65,
+        "b": 7.2
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "cool",
+        "skinType": "combination",
+        "budgetMax": 260000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "NS-F1-01",
+        "NS-F2-01",
+        "PB-F1-06",
+        "PB-F2-05",
+        "NS-F1-06",
+        "VS-F1-10",
+        "AC-F2-04",
+        "VS-F2-09",
+        "AC-F1-01",
+        "AC-F1-03",
+        "PB-F1-04"
+      ]
+    },
+    {
+      "id": "profile-140",
+      "trueDepth": 10,
+      "trueUndertone": "cool",
+      "trueLab": {
+        "L": 18.32,
+        "a": 11.99,
+        "b": 8.73
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "cool",
+        "skinType": "combination",
+        "budgetMax": 200000
+      },
+      "relevantCodes": [
+        "AC-F1-04",
+        "AC-F1-11",
+        "NS-F2-06",
+        "AC-C1-06"
+      ]
+    },
+    {
+      "id": "profile-141",
+      "trueDepth": 1,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 79.51,
+        "a": 9.26,
+        "b": 13.75
+      },
+      "quizInput": {
+        "depth": 1,
+        "undertone": "neutral",
+        "skinType": "oily",
+        "budgetMax": 560000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "LB-F1-04"
+      ]
+    },
+    {
+      "id": "profile-142",
+      "trueDepth": 2,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 72.86,
+        "a": 9.03,
+        "b": 14.34
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "neutral",
+        "skinType": "dry",
+        "budgetMax": 380000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "VS-F2-04",
+        "LB-F1-04",
+        "LB-F1-06",
+        "NS-F1-09",
+        "LB-F1-05"
+      ]
+    },
+    {
+      "id": "profile-143",
+      "trueDepth": 3,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 64.03,
+        "a": 8.74,
+        "b": 13.88
+      },
+      "quizInput": {
+        "depth": 2,
+        "undertone": "neutral",
+        "skinType": "dry",
+        "budgetMax": 200000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "VS-F2-08",
+        "AC-F1-07",
+        "PB-F1-09",
+        "LB-C1-04",
+        "VS-F1-04",
+        "LB-F1-05",
+        "PB-F2-09"
+      ]
+    },
+    {
+      "id": "profile-144",
+      "trueDepth": 4,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 57.65,
+        "a": 9.56,
+        "b": 12.63
+      },
+      "quizInput": {
+        "depth": 4,
+        "undertone": "neutral",
+        "skinType": "combination",
+        "budgetMax": 420000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "NS-F1-14",
+        "PB-F2-09",
+        "LB-F2-06",
+        "LB-F2-11"
+      ]
+    },
+    {
+      "id": "profile-145",
+      "trueDepth": 5,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 52.49,
+        "a": 8.25,
+        "b": 13.06
+      },
+      "quizInput": {
+        "depth": 5,
+        "undertone": "neutral",
+        "skinType": "combination",
+        "budgetMax": 370000
+      },
+      "relevantCodes": [
+        "LB-F2-11",
+        "LB-F2-07",
+        "LB-F2-02",
+        "LB-F2-06",
+        "NS-F1-14"
+      ]
+    },
+    {
+      "id": "profile-146",
+      "trueDepth": 6,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 46.09,
+        "a": 8.99,
+        "b": 14.97
+      },
+      "quizInput": {
+        "depth": 6,
+        "undertone": "neutral",
+        "skinType": "normal",
+        "budgetMax": 200000
+      },
+      "relevantCodes": [
+        "LB-F2-08",
+        "LB-F2-07",
+        "PB-F1-11",
+        "LB-F2-02"
+      ]
+    },
+    {
+      "id": "profile-147",
+      "trueDepth": 7,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 41.1,
+        "a": 9.54,
+        "b": 14.9
+      },
+      "quizInput": {
+        "depth": 7,
+        "undertone": "warm",
+        "skinType": "sensitive",
+        "budgetMax": 140000,
+        "finish": "dewy"
+      },
+      "relevantCodes": [
+        "PB-F1-11",
+        "LB-F2-09",
+        "PB-F1-02",
+        "LB-F1-08",
+        "PB-F1-03",
+        "LB-F2-08"
+      ]
+    },
+    {
+      "id": "profile-148",
+      "trueDepth": 8,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 32.86,
+        "a": 9.1,
+        "b": 13.37
+      },
+      "quizInput": {
+        "depth": 8,
+        "undertone": "neutral",
+        "skinType": "combination",
+        "budgetMax": 240000
+      },
+      "relevantCodes": [
+        "AC-F2-06",
+        "NS-F2-02",
+        "NS-F2-07"
+      ]
+    },
+    {
+      "id": "profile-149",
+      "trueDepth": 9,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 27.98,
+        "a": 9.47,
+        "b": 12.54
+      },
+      "quizInput": {
+        "depth": 9,
+        "undertone": "neutral",
+        "skinType": "oily",
+        "budgetMax": 200000,
+        "finish": "matte"
+      },
+      "relevantCodes": [
+        "NS-C1-02",
+        "NS-F2-02",
+        "NS-F2-10"
+      ]
+    },
+    {
+      "id": "profile-150",
+      "trueDepth": 10,
+      "trueUndertone": "neutral",
+      "trueLab": {
+        "L": 19.74,
+        "a": 8.56,
+        "b": 15.01
+      },
+      "quizInput": {
+        "depth": 10,
+        "undertone": "neutral",
+        "skinType": "sensitive",
+        "budgetMax": 110000,
+        "finish": "natural"
+      },
+      "relevantCodes": [
+        "AC-C1-01",
+        "VS-F1-03",
+        "VS-F1-13",
+        "PB-F1-12"
+      ]
+    }
+  ]
+}

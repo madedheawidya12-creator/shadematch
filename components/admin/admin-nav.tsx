@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { href: "/admin/brand", label: "Brand" },
   { href: "/admin/produk", label: "Produk" },
   { href: "/admin/shade", label: "Shade" },
+  { href: "/admin/evaluasi", label: "Evaluasi" },
 ];
 
 export function AdminNav() {

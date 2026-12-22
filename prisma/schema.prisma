@@ -178,3 +178,17 @@ model ReturnRecord {
   @@index([shadeId])
   @@index([month])
 }
+
+// Hasil evaluasi offline model recommender (FR-11).
+model EvaluationRun {
+  id           String   @id @default(cuid())
+  createdAt    DateTime @default(now())
+  jumlahProfil Int
+  hitRate      Float
+  precision    Float
+  mrr          Float
+  baselineJson Json
+  examplesJson Json
+
+  @@index([createdAt])
+}
