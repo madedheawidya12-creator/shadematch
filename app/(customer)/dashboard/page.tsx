@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/db";
 import { LogoutButton } from "@/components/logout-button";
 
 const MENU_ITEMS = [
@@ -24,6 +25,12 @@ const MENU_ITEMS = [
 export default async function CustomerDashboardPage() {
   const session = await auth();
   if (!session?.user) redirect("/masuk");
+
+  const latestProfile = await prisma.skinProfile.findFirst({
+    where: { userId: session.user.id },
+    orderBy: { createdAt: "desc" },
+    select: { id: true },
+  });
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center gap-8 px-6 py-16">
@@ -54,6 +61,22 @@ export default async function CustomerDashboardPage() {
           </Link>
         ))}
       </nav>
+
+      <div>
+        {latestProfile ? (
+          <Link
+            href={`/hasil/${latestProfile.id}`}
+            className="inline-flex rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700"
+          >
+            Lihat hasil terakhir
+          </Link>
+        ) : (
+          <p className="text-xs text-neutral-500">
+            Belum ada hasil kuis. Mulai kuis untuk melihat rekomendasi terakhir
+            Anda di sini.
+          </p>
+        )}
+      </div>
 
       <div className="flex items-center gap-3">
         <LogoutButton />

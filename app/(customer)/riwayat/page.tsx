@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { formatScore } from "@/lib/score-format";
 import { LogoutButton } from "@/components/logout-button";
 import { FavoriteButton } from "@/components/favorite-button";
 
@@ -82,7 +83,9 @@ export default async function RiwayatPage() {
                 {rec.shade.name}
               </h2>
               <p className="text-xs text-neutral-500">{rec.shade.code}</p>
-              <p className="text-lg font-bold text-neutral-900">{rec.score}</p>
+              <p className="text-lg font-bold text-neutral-900">
+                {formatScore(rec.score)}/100
+              </p>
               <p className="text-xs text-neutral-500">{rec.reason}</p>
 
               <div className="mt-3 text-sm">
@@ -110,6 +113,13 @@ export default async function RiwayatPage() {
                   initialFavorite={isFavorite}
                 />
               </div>
+
+              <Link
+                href={`/hasil/${rec.profileId}`}
+                className="mt-3 text-center text-xs font-medium text-neutral-700 underline hover:text-neutral-900"
+              >
+                Lihat hasil
+              </Link>
             </div>
           );
         })}

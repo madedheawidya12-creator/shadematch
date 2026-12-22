@@ -1,25 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { labFromDepth, labToHex } from "@/lib/recommender/color";
+import { DEPTH_OPTIONS } from "@/lib/quiz-options";
+import { submitQuizAction } from "./actions";
 
 // Warna swatch depth memakai a*/b* netral dari rumus PRD (lewat labFromDepth).
-const DEPTH_CARDS = Array.from({ length: 10 }, (_, index) => {
-  const depth = index + 1;
-  const { L, a, b } = labFromDepth(depth, "neutral");
-  const description =
-    depth <= 2
-      ? "Porselen / Sangat terang"
-      : depth <= 4
-        ? "Terang"
-        : depth <= 6
-          ? "Sedang / Sawo muda"
-          : depth <= 8
-            ? "Sawo matang / Tan"
-            : "Gelap / Sangat gelap";
-  return { depth, hex: labToHex(L, a, b), description };
+const DEPTH_CARDS = DEPTH_OPTIONS.map((option) => {
+  const { L, a, b } = labFromDepth(option.depth, "neutral");
+  return { ...option, hex: labToHex(L, a, b) };
 });
 
 const UNDERTONE_OPTIONS = [
@@ -67,10 +57,10 @@ const INITIAL_STATE: QuizState = {
 };
 
 export function QuizForm() {
-  const router = useRouter();
   const [step, setStep] = useState(1);
   const [answers, setAnswers] = useState<QuizState>(INITIAL_STATE);
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
 
   function update<K extends keyof QuizState>(key: K, value: QuizState[K]) {
     setAnswers((prev) => ({ ...prev, [key]: value }));
@@ -100,7 +90,7 @@ export function QuizForm() {
     return true;
   }
 
-  function handleNext() {
+  async function handleNext() {
     if (!validateStep()) return;
     if (step < 5) {
       setStep((prev) => prev + 1);
@@ -109,14 +99,28 @@ export function QuizForm() {
     // "Saya tidak tahu" dipetakan ke neutral sesuai kesepakatan UX.
     const undertone =
       answers.undertone === "unknown" ? "neutral" : answers.undertone;
-    const params = new URLSearchParams({
-      depth: answers.depth,
-      undertone,
-      skinType: answers.skinType,
-      budgetMax: answers.budgetMax,
-      finish: answers.finish,
-    });
-    router.push(`/hasil?${params.toString()}`);
+    setError(null);
+    setPending(true);
+    try {
+      const result = await submitQuizAction({
+        depth: Number(answers.depth),
+        undertone,
+        skinType: answers.skinType,
+        budgetMax: Number(answers.budgetMax),
+        finish: answers.finish || undefined,
+      });
+      if (result?.error) {
+        setError(result.error);
+        setPending(false);
+      }
+    } catch (err) {
+      // redirect dari server action diteruskan sebagai error khusus Next.js.
+      if (err instanceof Error && err.message.includes("NEXT_REDIRECT")) {
+        throw err;
+      }
+      setError("Gagal menyimpan hasil kuis. Silakan coba lagi.");
+      setPending(false);
+    }
   }
 
   return (
@@ -164,10 +168,13 @@ export function QuizForm() {
                     style={{ backgroundColor: card.hex }}
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-semibold text-neutral-900">
+                  <span className="text-[11px] font-medium uppercase tracking-wide text-neutral-500">
                     Depth {card.depth}
                   </span>
-                  <span className="text-[11px] leading-snug text-neutral-600">
+                  <span className="text-sm font-semibold text-neutral-900">
+                    {card.name}
+                  </span>
+                  <span className="line-clamp-2 text-[11px] leading-snug text-neutral-600">
                     {card.description}
                   </span>
                 </button>
@@ -366,9 +373,14 @@ export function QuizForm() {
         <button
           type="button"
           onClick={handleNext}
-          className="rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700"
+          disabled={pending}
+          className="rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700 disabled:opacity-60"
         >
-          {step === 5 ? "Lihat Hasil Rekomendasi" : "Lanjut"}
+          {pending
+            ? "Menyimpan hasil..."
+            : step === 5
+              ? "Lihat Hasil Rekomendasi"
+              : "Lanjut"}
         </button>
       </div>
     </section>
