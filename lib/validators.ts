@@ -63,4 +63,51 @@ export const favoriteSchema = z.object({
   shadeId: z.string().min(1, "ID shade tidak valid"),
 });
 
+// --- Skema CRUD admin (FR-07) ---
+
+export const brandSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "Nama brand wajib diisi")
+    .max(80, "Nama brand maksimal 80 karakter"),
+});
+
+export const brandUpdateSchema = brandSchema.extend({
+  id: z.string().min(1, "ID brand tidak valid"),
+});
+
+export const productSchema = z.object({
+  brandId: z.string().trim().min(1, "Brand wajib dipilih"),
+  name: z
+    .string()
+    .trim()
+    .min(1, "Nama produk wajib diisi")
+    .max(120, "Nama produk maksimal 120 karakter"),
+  category: z.enum(["FOUNDATION", "CONCEALER"], {
+    message: "Kategori harus foundation atau concealer",
+  }),
+  price: z.coerce
+    .number("Harga harus berupa angka")
+    .int("Harga harus bilangan bulat")
+    .positive("Harga harus lebih dari 0"),
+  finish: z.enum(["MATTE", "NATURAL", "DEWY"], {
+    message: "Finish harus matte, natural, atau dewy",
+  }),
+  skinTypes: z
+    .array(
+      z.enum(["OILY", "DRY", "COMBINATION", "NORMAL", "SENSITIVE"], {
+        message: "Jenis kulit tidak valid",
+      }),
+    )
+    .min(1, "Pilih minimal satu jenis kulit"),
+});
+
+export const productUpdateSchema = productSchema.extend({
+  id: z.string().min(1, "ID produk tidak valid"),
+});
+
+export type BrandInput = z.infer<typeof brandSchema>;
+export type ProductInput = z.infer<typeof productSchema>;
+
 export type FavoriteInput = z.infer<typeof favoriteSchema>;
