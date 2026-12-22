@@ -16,12 +16,22 @@ export default function CustomerLoginPage() {
 
       <LoginForm portal="customer" />
 
-      <p className="text-sm text-neutral-600">
-        Belum punya akun?{" "}
-        <Link href="/daftar" className="font-medium text-neutral-900 underline">
-          Daftar sekarang
-        </Link>
-      </p>
+      <div className="space-y-2">
+        <p className="text-sm text-neutral-600">
+          Belum punya akun?{" "}
+          <Link href="/daftar" className="font-medium text-neutral-900 underline">
+            Daftar sekarang
+          </Link>
+        </p>
+        <p className="text-xs text-neutral-600">
+          <Link
+            href="/admin/login"
+            className="font-medium text-neutral-900 underline"
+          >
+            Login Admin
+          </Link>
+        </p>
+      </div>
     </main>
   );
 }
