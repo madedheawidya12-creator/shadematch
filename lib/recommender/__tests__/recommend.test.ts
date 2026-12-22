@@ -16,8 +16,7 @@ import {
   computeSubtotal,
   finalizeScore,
 } from "../score";
-import { recommend, type QuizInput, type Recommendation } from "../recommend";
-import type { Shade } from "@/lib/generated/prisma/client";
+import { recommend, type QuizInput, type ShadeWithScore } from "../recommend";
 
 describe("color.ts - konversi dan Delta E", () => {
   test("labFromDepth menghasilkan L menurun seiring depth", () => {
@@ -49,22 +48,6 @@ describe("color.ts - konversi dan Delta E", () => {
 });
 
 describe("score.ts - fungsi skor", () => {
-  const shadeShallow: Shade = {
-    id: "1",
-    productId: "p1",
-    code: "T1",
-    name: "Test",
-    hex: "#ffdead",
-    labL: 85,
-    labA: 10,
-    labB: 15,
-    undertone: "warm",
-    depth: 5,
-    skinTypes: ["normal"] as string[],
-    favorites: [],
-    returnRecords: [],
-  } as Shade;
-
   test("scoreHarga: price di bawah budget → skor > 0", () => {
     expect(scoreHarga(100000, 200000)).toBeGreaterThan(0);
     expect(scoreHarga(100000, 200000)).toBeCloseTo(0.5, 2);
@@ -109,8 +92,8 @@ describe("score.ts - fungsi skor", () => {
 
 describe("recommend.ts - pipeline rekomendasi", () => {
   // Buat shade dummy dengan properti lengkap (termasuk price, skinTypes, finish)
-  // agar kompatibel dengan tipe ShadeFromSeed.
-  const makeShade = (overrides: Partial<Shade> = {}): Shade => ({
+  // agar kompatibel dengan tipe ShadeWithScore.
+  const makeShade = (overrides: Partial<ShadeWithScore> = {}): ShadeWithScore => ({
     id: "s1",
     productId: "p1",
     code: "C01",
@@ -119,18 +102,16 @@ describe("recommend.ts - pipeline rekomendasi", () => {
     labL: 85,
     labA: 10,
     labB: 15,
-    undertone: "warm",
+    undertone: "WARM",
     depth: 5,
-    skinTypes: ["normal"] as string[],
-    finish: "natural" as const,
+    createdAt: new Date(),
+    skinTypes: ["normal"],
+    finish: "natural",
     price: 200000,
-    recommendations: [],
-    favorites: [],
-    returnRecords: [],
     ...overrides,
-  }) as Shade;
+  });
 
-  const defaultShades: Shade[] = [makeShade(), makeShade({ code: "C02" })];
+  const defaultShades: ShadeWithScore[] = [makeShade(), makeShade({ code: "C02" })];
 
   test("recommend: mengembalikan array panjang 5 (atau kurang jika shade sedikit)", () => {
     const input: QuizInput = {
@@ -196,7 +177,7 @@ describe("recommend.ts - pipeline rekomendasi", () => {
       budgetMax: 300000,
       finish: "matte",
     };
-    const shadeWithAll: Shade = makeShade({
+    const shadeWithAll: ShadeWithScore = makeShade({
       price: 250000,
       skinTypes: ["combination"],
       finish: "matte",

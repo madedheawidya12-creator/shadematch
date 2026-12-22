@@ -18,7 +18,7 @@ import type { Shade } from "@/lib/generated/prisma/client";
 // Tipe ekstend Shade dengan properti tambahan yang dibutuhkan
 // oleh modul rekomendasi (harga, skinTypes, finish).
 // Tipe ini digunakan oleh seed, test, dan API layer.
-type ShadeWithScore = Shade & {
+export type ShadeWithScore = Shade & {
   price?: number;
   skinTypes?: string[];
   finish?: string;
@@ -42,7 +42,7 @@ export type QuizInput = {
 // Struktur output rekomendasi per shade.
 
 export type Recommendation = {
-  shade: Shade;
+  shade: ShadeWithScore;
   score: number; // 0-100, satu desimal
   reason: string; // alasan template singkat
 };

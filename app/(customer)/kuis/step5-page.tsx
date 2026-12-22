@@ -4,7 +4,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { feedbackSchema, favoriteSchema } from "@/lib/validators";
 import { logoutAction } from "@/app/actions/auth";
-import recommend, { type Recommendation } from "../../../lib/recommender";
+import recommend, { type Recommendation } from "../../../lib/recommender/recommend";
 import type { Shade } from "@/lib/generated/prisma/client";
 import Link from "next/link";
 
@@ -108,6 +108,7 @@ export default async function Step5() {
       id: "s5",
       productId: "p1",
       code: "Pura Basics",
+      name: "Deep Warm",
       hex: "#8b5a2b",
       labL: 40,
       labA: 10,
@@ -120,15 +121,19 @@ export default async function Step5() {
       finish: "MATTE",
       price: 150000,
     },
-  ];
+  ].map((s) => ({
+    ...s,
+    undertone: s.undertone as "WARM" | "COOL" | "NEUTRAL" | "OLIVE",
+    createdAt: new Date(),
+  }));
 
-  // 3. Jalankan pipeline rekomendasi
+  // 3. Jalankan pipeline rekomendasi (QuizInput memakai lowercase & skinType array)
   const input = {
     depth: dummyQuiz.depth,
-    undertone: dummyQuiz.undertone,
-    skinType: dummyQuiz.skinType,
+    undertone: dummyQuiz.undertone.toLowerCase(),
+    skinType: [dummyQuiz.skinType.toLowerCase()],
     budgetMax: dummyQuiz.budgetMax,
-    finish: dummyQuiz.finish,
+    finish: dummyQuiz.finish.toLowerCase(),
   };
 
   const recommendations = recommend(input, sampleShades);
