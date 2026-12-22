@@ -11,6 +11,7 @@ const CUSTOMER_PREFIXES = [
   "/hasil",
   "/favorite",
   "/riwayat",
+  "/shade",
 ];
 const AUTH_PAGES = ["/masuk", "/daftar"];
 
@@ -52,6 +53,7 @@ export const config = {
     "/hasil/:path*",
     "/favorite/:path*",
     "/riwayat/:path*",
+    "/shade/:path*",
     "/masuk",
     "/daftar",
   ],

@@ -42,7 +42,7 @@ export function FavoriteButton({
           : "text-neutral-700 hover:bg-neutral-100"
       }`}
     >
-      {isFavorite ? "♥ Tersimpan di Favorit" : "♡ Simpan ke Favorit"}
+      {isFavorite ? "Hapus dari Favorit" : "Simpan ke Favorit"}
     </button>
   );
 }

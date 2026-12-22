@@ -19,6 +19,33 @@ export function labFromDepth(depth: number, undertone: "warm" | "cool" | "neutra
   return { L, a, b };
 }
 
+// Konversi CIELAB -> hex (kebalikan hexToLab, D65 observer).
+// Dipakai untuk swatch UI; rumus tetap di modul murni ini agar tidak ditulis ulang.
+export function labToHex(L: number, a: number, b: number): string {
+  const fy = (L + 16) / 116;
+  const fx = fy + a / 500;
+  const fz = fy - b / 200;
+
+  const inv = (t: number) =>
+    t > 6 / 29 ? t * t * t : 3 * (6 / 29) ** 2 * (t - 4 / 29);
+
+  const X = 0.95047 * inv(fx);
+  const Y = 1.0 * inv(fy);
+  const Z = 1.08883 * inv(fz);
+
+  const r = 3.2406 * X - 1.5372 * Y - 0.4986 * Z;
+  const g = -0.9689 * X + 1.8758 * Y + 0.0415 * Z;
+  const bl = 0.0557 * X - 0.204 * Y + 1.057 * Z;
+
+  const gamma = (c: number) =>
+    c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+  const to255 = (c: number) =>
+    Math.max(0, Math.min(255, Math.round(gamma(c) * 255)));
+  const hex = (c: number) => to255(c).toString(16).padStart(2, "0");
+
+  return `#${hex(r)}${hex(g)}${hex(bl)}`;
+}
+
 // Konversi hex -> CIELAB (D65 observer, 2°).
 // Rumus standar: hex -> RGB -> linear RGB -> XYZ -> Lab.
 

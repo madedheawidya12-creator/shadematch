@@ -3,6 +3,7 @@
 import {
   deltaE76,
   labFromDepth,
+  labToHex,
   hexToLab,
   scoreColor,
   DELTA_E,
@@ -44,6 +45,21 @@ describe("color.ts - konversi dan Delta E", () => {
   test("DELTA_E min/max sesuai spek", () => {
     expect(DELTA_E.min).toBe(2);
     expect(DELTA_E.max).toBe(20);
+  });
+
+  test("labToHex menghasilkan hex valid dan konsisten dengan hexToLab", () => {
+    const white = labToHex(100, 0, 0);
+    const black = labToHex(0, 0, 0);
+    expect(white).toMatch(/^#[0-9a-f]{6}$/);
+    expect(black).toMatch(/^#[0-9a-f]{6}$/);
+    expect(white).toBe("#ffffff");
+    expect(black).toBe("#000000");
+
+    const hex = labToHex(52.2, 9, 14);
+    const roundTrip = hexToLab(hex);
+    expect(roundTrip.L).toBeCloseTo(52.2, 0);
+    expect(roundTrip.a).toBeCloseTo(9, 0);
+    expect(roundTrip.b).toBeCloseTo(14, 0);
   });
 });
 

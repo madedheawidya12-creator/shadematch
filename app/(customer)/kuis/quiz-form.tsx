@@ -3,19 +3,52 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { labFromDepth, labToHex } from "@/lib/recommender/color";
 
-const DEPTH_LABELS = [
-  "Porcelain",
-  "Fair",
-  "Light",
-  "Light Medium",
-  "Medium",
-  "Tan",
-  "Deep Tan",
-  "Rich",
-  "Deep",
-  "Espresso",
-];
+// Warna swatch depth memakai a*/b* netral dari rumus PRD (lewat labFromDepth).
+const DEPTH_CARDS = Array.from({ length: 10 }, (_, index) => {
+  const depth = index + 1;
+  const { L, a, b } = labFromDepth(depth, "neutral");
+  const description =
+    depth <= 2
+      ? "Porselen / Sangat terang"
+      : depth <= 4
+        ? "Terang"
+        : depth <= 6
+          ? "Sedang / Sawo muda"
+          : depth <= 8
+            ? "Sawo matang / Tan"
+            : "Gelap / Sangat gelap";
+  return { depth, hex: labToHex(L, a, b), description };
+});
+
+const UNDERTONE_OPTIONS = [
+  {
+    value: "warm",
+    label: "Warm",
+    description: "Kuning/keemasan dominan",
+  },
+  {
+    value: "cool",
+    label: "Cool",
+    description: "Merah/pink dominan, kuning rendah",
+  },
+  {
+    value: "neutral",
+    label: "Neutral",
+    description: "Di antara warm dan cool",
+  },
+  {
+    value: "olive",
+    label: "Olive",
+    description: "Hijau-kekuningan",
+  },
+] as const;
+
+const UNDERTONE_SWATCHES = UNDERTONE_OPTIONS.map((option) => {
+  const { L, a, b } = labFromDepth(5, option.value);
+  return { ...option, hex: labToHex(L, a, b) };
+});
 
 type QuizState = {
   depth: string;
@@ -46,11 +79,11 @@ export function QuizForm() {
 
   function validateStep(): boolean {
     if (step === 1 && !answers.depth) {
-      setError("Pilih tingkat kecerahan kulit Anda.");
+      setError("Pilih kartu depth yang paling mendekati warna kulit Anda.");
       return false;
     }
     if (step === 2 && !answers.undertone) {
-      setError("Pilih undertone kulit Anda.");
+      setError("Pilih undertone kulit Anda atau 'Saya tidak tahu'.");
       return false;
     }
     if (step === 3 && !answers.skinType) {
@@ -73,9 +106,12 @@ export function QuizForm() {
       setStep((prev) => prev + 1);
       return;
     }
+    // "Saya tidak tahu" dipetakan ke neutral sesuai kesepakatan UX.
+    const undertone =
+      answers.undertone === "unknown" ? "neutral" : answers.undertone;
     const params = new URLSearchParams({
       depth: answers.depth,
-      undertone: answers.undertone,
+      undertone,
       skinType: answers.skinType,
       budgetMax: answers.budgetMax,
       finish: answers.finish,
@@ -100,49 +136,146 @@ export function QuizForm() {
       </div>
 
       {step === 1 ? (
-        <div className="space-y-2">
-          <h2 className="text-xl font-semibold">Tingkat kecerahan kulit</h2>
-          <p className="text-sm text-neutral-600">
-            Pilih skala 1-10 (1 = paling terang, 10 = paling gelap).
+        <div className="space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-xl font-semibold">Tingkat kecerahan kulit</h2>
+            <p className="text-sm text-neutral-600">
+              Pilih satu kartu yang paling mendekati warna kulit Anda.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {DEPTH_CARDS.map((card) => {
+              const selected = answers.depth === String(card.depth);
+              return (
+                <button
+                  key={card.depth}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => update("depth", String(card.depth))}
+                  className={`flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition ${
+                    selected
+                      ? "border-neutral-900 ring-2 ring-neutral-900"
+                      : "border-neutral-200 hover:border-neutral-400"
+                  }`}
+                >
+                  <span
+                    className="h-16 w-full rounded-lg border border-neutral-200"
+                    style={{ backgroundColor: card.hex }}
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs font-semibold text-neutral-900">
+                    Depth {card.depth}
+                  </span>
+                  <span className="text-[11px] leading-snug text-neutral-600">
+                    {card.description}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="rounded-lg bg-neutral-50 p-3 text-xs leading-relaxed text-neutral-600">
+            Bandingkan dengan kulit leher atau bagian dalam lengan di cahaya
+            alami. Warna di layar hanya perkiraan.
           </p>
-          <select
-            aria-label="Depth kulit"
-            value={answers.depth}
-            onChange={(e) => update("depth", e.target.value)}
-            className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-900"
-          >
-            <option value="" disabled>
-              -- Pilih depth --
-            </option>
-            {Array.from({ length: 10 }, (_, i) => i + 1).map((d) => (
-              <option key={d} value={String(d)}>
-                {d} — {DEPTH_LABELS[d - 1]}
-              </option>
-            ))}
-          </select>
         </div>
       ) : null}
 
       {step === 2 ? (
-        <div className="space-y-2">
-          <h2 className="text-xl font-semibold">Undertone kulit</h2>
-          <p className="text-sm text-neutral-600">
-            Pilih suhu warna kulit Anda.
-          </p>
-          <select
-            aria-label="Undertone kulit"
-            value={answers.undertone}
-            onChange={(e) => update("undertone", e.target.value)}
-            className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-900"
+        <div className="space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-xl font-semibold">Undertone kulit</h2>
+            <p className="text-sm text-neutral-600">
+              Pilih suhu warna kulit Anda.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {UNDERTONE_SWATCHES.map((option) => {
+              const selected = answers.undertone === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => update("undertone", option.value)}
+                  className={`flex items-center gap-3 rounded-xl border p-3 text-left transition ${
+                    selected
+                      ? "border-neutral-900 ring-2 ring-neutral-900"
+                      : "border-neutral-200 hover:border-neutral-400"
+                  }`}
+                >
+                  <span
+                    className="h-12 w-12 shrink-0 rounded-full border border-neutral-200"
+                    style={{ backgroundColor: option.hex }}
+                    aria-hidden="true"
+                  />
+                  <span className="space-y-0.5">
+                    <span className="block text-sm font-semibold text-neutral-900">
+                      {option.label}
+                    </span>
+                    <span className="block text-xs text-neutral-600">
+                      {option.description}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            aria-pressed={answers.undertone === "unknown"}
+            onClick={() => update("undertone", "unknown")}
+            className={`w-full rounded-xl border px-4 py-3 text-left text-sm transition ${
+              answers.undertone === "unknown"
+                ? "border-neutral-900 ring-2 ring-neutral-900"
+                : "border-neutral-200 hover:border-neutral-400"
+            }`}
           >
-            <option value="" disabled>
-              -- Pilih undertone --
-            </option>
-            <option value="warm">Warm - kuning/keemasan dominan</option>
-            <option value="cool">Cool - merah/pink dominan</option>
-            <option value="neutral">Neutral - di antara warm dan cool</option>
-            <option value="olive">Olive - hijau-kekuningan</option>
-          </select>
+            <span className="font-medium text-neutral-900">
+              Saya tidak tahu
+            </span>
+            <span className="ml-2 text-xs text-neutral-500">
+              Hasil akan memakai undertone neutral.
+            </span>
+          </button>
+
+          {answers.undertone === "unknown" ? (
+            <p className="rounded-lg bg-neutral-50 p-3 text-xs text-neutral-600">
+              Catatan: karena Anda belum yakin, rekomendasi ini memakai
+              undertone <span className="font-semibold">neutral</span>.
+            </p>
+          ) : null}
+
+          <div className="rounded-xl border border-neutral-200 p-4">
+            <h3 className="text-sm font-semibold text-neutral-900">
+              Cara mengecek undertone
+            </h3>
+            <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-neutral-600">
+              <li>
+                <span className="font-medium text-neutral-800">
+                  Tes urat nadi:
+                </span>{" "}
+                urat kehijauan cenderung warm, kebiruan/keunguan cenderung
+                cool, dan campuran keduanya cenderung neutral.
+              </li>
+              <li>
+                <span className="font-medium text-neutral-800">
+                  Tes perhiasan:
+                </span>{" "}
+                emas terlihat lebih cocok untuk warm, perak untuk cool.
+              </li>
+              <li>
+                <span className="font-medium text-neutral-800">
+                  Tes baju putih vs off-white:
+                </span>{" "}
+                jika putih murni lebih menyegarkan biasanya cool, sedangkan
+                off-white/cream lebih cocok untuk warm.
+              </li>
+            </ul>
+          </div>
         </div>
       ) : null}
 
