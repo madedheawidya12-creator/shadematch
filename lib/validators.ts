@@ -59,7 +59,8 @@ export const feedbackSchema = z.object({
 export type FeedbackInput = z.infer<typeof feedbackSchema>;
 
 export const favoriteSchema = z.object({
-  shadeId: z.string().uuid("ID shade tidak valid"),
+  // ID Shade memakai cuid dari Prisma (bukan UUID).
+  shadeId: z.string().min(1, "ID shade tidak valid"),
 });
 
 export type FavoriteInput = z.infer<typeof favoriteSchema>;

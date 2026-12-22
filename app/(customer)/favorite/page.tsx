@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { logoutAction } from "@/app/actions/auth";
 import Link from "next/link";
+import { LogoutButton } from "@/components/logout-button";
 
 export default async function FavoritePage() {
   const session = await auth();
@@ -64,20 +64,20 @@ export default async function FavoritePage() {
         ))}
       </div>
 
-      <div className="mt-8 text-sm text-neutral-500">
-        <Link
-          href="/(customer)/riwayat"
-          className="font-medium text-neutral-400 hover:text-neutral-900"
-        >
+      <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-neutral-500">
+        <Link href="/dashboard" className="font-medium hover:text-neutral-900">
+          Kembali ke Menu
+        </Link>
+        <span className="text-neutral-300">•</span>
+        <Link href="/riwayat" className="font-medium hover:text-neutral-900">
           Lihat Riwayat Rekomendasi
         </Link>
-        <span className="mx-2 text-neutral-300">•</span>
-        <button
-          onClick={logoutAction}
-          className="font-medium text-neutral-400 hover:text-neutral-900"
-        >
-          Keluar
-        </button>
+        <span className="text-neutral-300">•</span>
+        <Link href="/kuis" className="font-medium hover:text-neutral-900">
+          Mulai Kuis
+        </Link>
+        <span className="text-neutral-300">•</span>
+        <LogoutButton />
       </div>
     </main>
   );

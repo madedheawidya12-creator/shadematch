@@ -81,7 +81,7 @@ export async function registerAction(
     await signIn("credentials", {
       email,
       password,
-      redirectTo: "/kuis",
+      redirectTo: "/dashboard",
     });
   } catch (error) {
     if (error instanceof AuthError) {

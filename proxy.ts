@@ -5,7 +5,13 @@ import { authConfig, type AppRole } from "@/lib/auth.config";
 const { auth } = NextAuth(authConfig);
 
 // Proteksi route berbasis role dilakukan di server (bukan sekadar menyembunyikan menu).
-const CUSTOMER_PREFIXES = ["/kuis", "/hasil", "/favorit", "/riwayat"];
+const CUSTOMER_PREFIXES = [
+  "/dashboard",
+  "/kuis",
+  "/hasil",
+  "/favorite",
+  "/riwayat",
+];
 const AUTH_PAGES = ["/masuk", "/daftar"];
 
 export default auth((req) => {
@@ -31,7 +37,7 @@ export default auth((req) => {
 
   if (AUTH_PAGES.includes(path) && user) {
     return NextResponse.redirect(
-      new URL(role === "ADMIN" ? "/admin" : "/kuis", nextUrl),
+      new URL(role === "ADMIN" ? "/admin" : "/dashboard", nextUrl),
     );
   }
 
@@ -41,9 +47,10 @@ export default auth((req) => {
 export const config = {
   matcher: [
     "/admin/:path*",
+    "/dashboard/:path*",
     "/kuis/:path*",
     "/hasil/:path*",
-    "/favorit/:path*",
+    "/favorite/:path*",
     "/riwayat/:path*",
     "/masuk",
     "/daftar",

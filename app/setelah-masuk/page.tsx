@@ -6,5 +6,5 @@ export default async function AfterLoginPage() {
   const session = await auth();
   if (!session?.user) redirect("/masuk");
 
-  redirect(session.user.role === "ADMIN" ? "/admin" : "/kuis");
+  redirect(session.user.role === "ADMIN" ? "/admin" : "/dashboard");
 }
