@@ -15,6 +15,9 @@ export async function submitQuizAction(
   if (!session?.user) {
     return { error: "Sesi Anda berakhir. Silakan masuk kembali." };
   }
+  if (session.user.role !== "CUSTOMER") {
+    return { error: "Akses ditolak. Hanya customer yang dapat mengisi kuis." };
+  }
 
   const parsed = quizCompletionSchema.safeParse(rawInput);
   if (!parsed.success) {

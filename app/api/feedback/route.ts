@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { feedbackSchema } from "@/lib/validators";
+import { isOwner } from "@/lib/ownership";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
@@ -23,6 +24,23 @@ export async function POST(request: Request) {
     }
 
     const { recommendationId, isMatch, note } = result.data;
+
+    // Pastikan recommendation milik user yang login (Recommendation -> SkinProfile.userId).
+    const recommendation = await prisma.recommendation.findUnique({
+      where: { id: recommendationId },
+      select: { profile: { select: { userId: true } } },
+    });
+
+    if (!recommendation) {
+      return NextResponse.json(
+        { error: "Rekomendasi tidak ditemukan" },
+        { status: 404 },
+      );
+    }
+
+    if (!isOwner(recommendation.profile.userId, session.user.id)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
 
     // Cek apakah feedback sudah ada (mencegah data ganda)
     const existingFeedback = await prisma.feedback.findFirst({

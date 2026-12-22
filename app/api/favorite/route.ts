@@ -24,6 +24,18 @@ export async function POST(request: Request) {
 
     const { shadeId } = result.data;
 
+    // Pastikan shade benar-benar ada di database.
+    const shade = await prisma.shade.findUnique({
+      where: { id: shadeId },
+      select: { id: true },
+    });
+    if (!shade) {
+      return NextResponse.json(
+        { error: "Shade tidak ditemukan" },
+        { status: 404 },
+      );
+    }
+
     // Check if already favorited
     const existing = await prisma.favorite.findFirst({
       where: {
