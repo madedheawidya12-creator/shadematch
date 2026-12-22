@@ -18,7 +18,7 @@ export default function RegisterPage() {
 
       <p className="text-sm text-neutral-600">
         Sudah punya akun?{" "}
-        <Link href="/masuk" className="font-medium text-neutral-900 underline">
+        <Link href="/login" className="font-medium text-neutral-900 underline">
           Masuk
         </Link>
       </p>

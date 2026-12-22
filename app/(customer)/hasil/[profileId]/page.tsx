@@ -28,7 +28,7 @@ export default async function HasilDetailPage({
   params: Promise<{ profileId: string }>;
 }) {
   const session = await auth();
-  if (!session?.user) redirect("/masuk");
+  if (!session?.user) redirect("/login");
 
   const { profileId } = await params;
 

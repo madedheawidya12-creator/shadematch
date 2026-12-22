@@ -5,12 +5,15 @@ import bcrypt from "bcryptjs";
 import { signIn, signOut } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { loginSchema, registerSchema } from "@/lib/validators";
+import {
+  checkLoginRole,
+  homeForRole,
+  type Portal,
+} from "@/lib/auth-role";
 
 export type AuthActionState = {
   error?: string;
 } | undefined;
-
-const HOME_BY_ROLE = "/setelah-masuk";
 
 export async function loginAction(
   _prevState: AuthActionState,
@@ -24,17 +27,33 @@ export async function loginAction(
     return { error: parsed.error.issues[0]?.message ?? "Input tidak valid." };
   }
 
-  // Hanya izinkan tujuan relatif di dalam aplikasi (cegah open redirect).
-  const next = formData.get("next");
-  const redirectTo =
-    typeof next === "string" && next.startsWith("/") && !next.startsWith("//")
-      ? next
-      : HOME_BY_ROLE;
+  const portal: Portal = formData.get("portal") === "admin" ? "admin" : "customer";
+
+  // Verifikasi kredensial dan role di server sebelum membuat sesi.
+  const user = await prisma.user.findUnique({
+    where: { email: parsed.data.email },
+  });
+  const passwordValid = user
+    ? await bcrypt.compare(parsed.data.password, user.passwordHash)
+    : false;
+
+  if (!user || !passwordValid) {
+    // Pesan generik: tidak membocorkan apakah email terdaftar.
+    return { error: "Email atau password salah." };
+  }
+
+  const roleCheck = checkLoginRole(user.role, portal);
+  if (!roleCheck.allowed) {
+    return { error: roleCheck.error };
+  }
+
+  const redirectTo = homeForRole(user.role);
 
   try {
     await signIn("credentials", {
       email: parsed.data.email,
       password: parsed.data.password,
+      portal,
       redirectTo,
     });
   } catch (error) {
@@ -81,6 +100,7 @@ export async function registerAction(
     await signIn("credentials", {
       email,
       password,
+      portal: "customer",
       redirectTo: "/dashboard",
     });
   } catch (error) {
@@ -91,6 +111,9 @@ export async function registerAction(
   }
 }
 
-export async function logoutAction() {
-  await signOut({ redirectTo: "/" });
+export async function logoutAction(formData: FormData) {
+  const requested = formData.get("redirectTo");
+  const redirectTo =
+    requested === "/admin/login" ? "/admin/login" : "/login";
+  await signOut({ redirectTo });
 }

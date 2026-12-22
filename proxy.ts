@@ -13,7 +13,9 @@ const CUSTOMER_PREFIXES = [
   "/riwayat",
   "/shade",
 ];
-const AUTH_PAGES = ["/masuk", "/daftar"];
+const CUSTOMER_LOGIN = "/login";
+const ADMIN_LOGIN = "/admin/login";
+const AUTH_PAGES = [CUSTOMER_LOGIN, "/daftar"];
 
 export default auth((req) => {
   const { nextUrl } = req;
@@ -21,24 +23,33 @@ export default auth((req) => {
   const user = req.auth?.user;
   const role = user?.role as AppRole | undefined;
 
-  const isAdminRoute = path.startsWith("/admin");
+  const isAdminLogin = path === ADMIN_LOGIN;
+  const isAdminRoute = path.startsWith("/admin") && !isAdminLogin;
   const isCustomerRoute = CUSTOMER_PREFIXES.some((prefix) =>
     path.startsWith(prefix),
   );
 
-  if ((isAdminRoute || isCustomerRoute) && !user) {
-    const loginUrl = new URL("/masuk", nextUrl);
-    loginUrl.searchParams.set("next", path);
-    return NextResponse.redirect(loginUrl);
+  if (isAdminRoute && !user) {
+    return NextResponse.redirect(new URL(ADMIN_LOGIN, nextUrl));
   }
 
+  if (isCustomerRoute && !user) {
+    return NextResponse.redirect(new URL(CUSTOMER_LOGIN, nextUrl));
+  }
+
+  // Role salah membuka rute milik role lain -> arahkan ke halaman miliknya.
   if (isAdminRoute && role !== "ADMIN") {
-    return NextResponse.redirect(new URL("/", nextUrl));
+    return NextResponse.redirect(new URL("/dashboard", nextUrl));
   }
 
-  if (AUTH_PAGES.includes(path) && user) {
+  if (isCustomerRoute && role !== "CUSTOMER") {
+    return NextResponse.redirect(new URL("/admin/dashboard", nextUrl));
+  }
+
+  // Pengguna yang sudah login tidak perlu melihat halaman login lagi.
+  if (user && (AUTH_PAGES.includes(path) || isAdminLogin)) {
     return NextResponse.redirect(
-      new URL(role === "ADMIN" ? "/admin" : "/dashboard", nextUrl),
+      new URL(role === "ADMIN" ? "/admin/dashboard" : "/dashboard", nextUrl),
     );
   }
 
@@ -54,7 +65,8 @@ export const config = {
     "/favorite/:path*",
     "/riwayat/:path*",
     "/shade/:path*",
-    "/masuk",
+    "/login",
     "/daftar",
+    "/masuk",
   ],
 };

@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { authConfig } from "@/lib/auth.config";
 import { prisma } from "@/lib/db";
 import { loginSchema } from "@/lib/validators";
+import { checkLoginRole, type Portal } from "@/lib/auth-role";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -12,10 +13,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
+        portal: { label: "Portal", type: "hidden" },
       },
       async authorize(credentials) {
         const parsed = loginSchema.safeParse(credentials);
         if (!parsed.success) return null;
+
+        const portal: Portal =
+          credentials?.portal === "admin" ? "admin" : "customer";
 
         const user = await prisma.user.findUnique({
           where: { email: parsed.data.email },
@@ -27,6 +32,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           user.passwordHash,
         );
         if (!passwordValid) return null;
+
+        // Tolak role yang salah di server agar sesi tidak pernah dibuat.
+        if (!checkLoginRole(user.role, portal).allowed) return null;
 
         return {
           id: user.id,

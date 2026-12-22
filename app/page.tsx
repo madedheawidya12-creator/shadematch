@@ -22,16 +22,23 @@ export default function HomePage() {
           Mulai kuis kulit
         </Link>
         <Link
-          href="/masuk"
+          href="/login"
           className="rounded-full border border-neutral-300 px-6 py-3 text-sm font-medium transition hover:border-neutral-900"
         >
           Masuk
         </Link>
       </div>
-      <p className="mt-8 text-xs text-neutral-400">
-        Proyek UAS AI dalam Bisnis. Tidak berafiliasi dengan Sephora atau merek
-        apa pun.
-      </p>
+      <footer className="mt-8 space-y-1 text-xs text-neutral-400">
+        <p>
+          Proyek UAS AI dalam Bisnis. Tidak berafiliasi dengan Sephora atau
+          merek apa pun.
+        </p>
+        <p>
+          <Link href="/admin/login" className="underline hover:text-neutral-700">
+            Login Admin
+          </Link>
+        </p>
+      </footer>
     </main>
   );
 }

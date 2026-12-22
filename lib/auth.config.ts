@@ -7,7 +7,7 @@ export type AppRole = "CUSTOMER" | "ADMIN";
 export const authConfig = {
   trustHost: true,
   pages: {
-    signIn: "/masuk",
+    signIn: "/login",
   },
   session: {
     strategy: "jwt",

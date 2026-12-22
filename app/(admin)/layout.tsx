@@ -23,7 +23,7 @@ export default function AdminLayout({
               </Link>
             </nav>
           </div>
-          <LogoutButton />
+          <LogoutButton redirectTo="/admin/login" />
         </div>
       </header>
       {children}

@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { loginAction, type AuthActionState } from "@/app/actions/auth";
 
-export function LoginForm({ next }: { next?: string }) {
+export function LoginForm({ portal }: { portal: "customer" | "admin" }) {
   const [state, formAction, pending] = useActionState<AuthActionState, FormData>(
     loginAction,
     undefined,
@@ -11,7 +11,7 @@ export function LoginForm({ next }: { next?: string }) {
 
   return (
     <form action={formAction} className="space-y-4">
-      {next ? <input type="hidden" name="next" value={next} /> : null}
+      <input type="hidden" name="portal" value={portal} />
 
       <div className="space-y-1.5">
         <label htmlFor="email" className="text-sm font-medium">
@@ -23,7 +23,7 @@ export function LoginForm({ next }: { next?: string }) {
           type="email"
           autoComplete="email"
           required
-          className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-neutral-900"
+          className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 outline-none focus:border-neutral-900"
         />
       </div>
 
@@ -37,7 +37,7 @@ export function LoginForm({ next }: { next?: string }) {
           type="password"
           autoComplete="current-password"
           required
-          className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-neutral-900"
+          className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 outline-none focus:border-neutral-900"
         />
       </div>
 

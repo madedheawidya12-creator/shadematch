@@ -24,7 +24,7 @@ const MENU_ITEMS = [
 
 export default async function CustomerDashboardPage() {
   const session = await auth();
-  if (!session?.user) redirect("/masuk");
+  if (!session?.user) redirect("/login");
 
   const latestProfile = await prisma.skinProfile.findFirst({
     where: { userId: session.user.id },

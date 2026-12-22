@@ -8,7 +8,7 @@ import { FavoriteButton } from "@/components/favorite-button";
 
 export default async function RiwayatPage() {
   const session = await auth();
-  if (!session?.user) redirect("/masuk");
+  if (!session?.user) redirect("/login");
 
   // Ambil riwayat rekomendasi milik user (Recommendation -> SkinProfile.userId)
   const recommendations = await prisma.recommendation.findMany({

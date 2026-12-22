@@ -23,7 +23,7 @@ export default async function ShadeDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const session = await auth();
-  if (!session?.user) redirect("/masuk");
+  if (!session?.user) redirect("/login");
 
   const { id } = await params;
   const shade = await prisma.shade.findUnique({
