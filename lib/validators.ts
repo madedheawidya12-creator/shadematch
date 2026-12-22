@@ -107,7 +107,38 @@ export const productUpdateSchema = productSchema.extend({
   id: z.string().min(1, "ID produk tidak valid"),
 });
 
+export const shadeSchema = z.object({
+  productId: z.string().trim().min(1, "Produk wajib dipilih"),
+  code: z
+    .string()
+    .trim()
+    .min(1, "Kode shade wajib diisi")
+    .max(50, "Kode shade maksimal 50 karakter"),
+  name: z
+    .string()
+    .trim()
+    .min(1, "Nama shade wajib diisi")
+    .max(100, "Nama shade maksimal 100 karakter"),
+  hex: z
+    .string()
+    .trim()
+    .regex(/^#[0-9A-Fa-f]{6}$/, "Format hex harus #RRGGBB"),
+  undertone: z.enum(["WARM", "COOL", "NEUTRAL", "OLIVE"], {
+    message: "Undertone tidak valid",
+  }),
+  depth: z.coerce
+    .number("Depth harus berupa angka")
+    .int("Depth harus bilangan bulat")
+    .min(1, "Depth minimal 1")
+    .max(10, "Depth maksimal 10"),
+});
+
+export const shadeUpdateSchema = shadeSchema.extend({
+  id: z.string().min(1, "ID shade tidak valid"),
+});
+
 export type BrandInput = z.infer<typeof brandSchema>;
 export type ProductInput = z.infer<typeof productSchema>;
+export type ShadeInput = z.infer<typeof shadeSchema>;
 
 export type FavoriteInput = z.infer<typeof favoriteSchema>;
