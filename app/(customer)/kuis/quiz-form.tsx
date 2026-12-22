@@ -148,7 +148,7 @@ export function QuizForm() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <div className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {DEPTH_CARDS.map((card) => {
               const selected = answers.depth === String(card.depth);
               return (
@@ -157,24 +157,32 @@ export function QuizForm() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => update("depth", String(card.depth))}
-                  className={`flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition ${
+                  className={`relative flex h-full flex-col items-start gap-2 rounded-xl border-2 p-3 text-left transition ${
                     selected
-                      ? "border-neutral-900 ring-2 ring-neutral-900"
+                      ? "border-black ring-2 ring-black/20"
                       : "border-neutral-200 hover:border-neutral-400"
                   }`}
                 >
+                  {selected ? (
+                    <span
+                      className="absolute right-2 top-2 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-black text-xs font-bold text-white"
+                      aria-hidden="true"
+                    >
+                      ✓
+                    </span>
+                  ) : null}
                   <span
                     className="h-16 w-full rounded-lg border border-neutral-200"
                     style={{ backgroundColor: card.hex }}
                     aria-hidden="true"
                   />
-                  <span className="text-[11px] font-medium uppercase tracking-wide text-neutral-500">
+                  <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-wide text-neutral-500">
                     Depth {card.depth}
                   </span>
                   <span className="text-sm font-semibold text-neutral-900">
                     {card.name}
                   </span>
-                  <span className="line-clamp-2 text-[11px] leading-snug text-neutral-600">
+                  <span className="break-words text-xs leading-snug text-neutral-600">
                     {card.description}
                   </span>
                 </button>
