@@ -18,7 +18,7 @@ export default async function FavoritePage() {
   });
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 py-12 sm:px-6 sm:py-16">
+    <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-5xl flex-col gap-6 px-4 py-12 sm:px-6 sm:py-16">
       <header className="space-y-2">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
           Area Customer
@@ -62,7 +62,7 @@ export default async function FavoritePage() {
                 </p>
                 <p className="text-xs text-neutral-600">{product.name}</p>
                 <p className="text-sm font-semibold text-neutral-900">
-                  {shade.code} — {shade.name}
+                  {shade.code} â€” {shade.name}
                 </p>
                 <p className="text-sm font-bold text-neutral-900">
                   IDR {product.price.toLocaleString("id-ID")}
@@ -88,15 +88,15 @@ export default async function FavoritePage() {
         <Link href="/dashboard" className="font-medium hover:text-neutral-900">
           Kembali ke Menu
         </Link>
-        <span className="text-neutral-300">•</span>
+        <span className="text-neutral-300">â€¢</span>
         <Link href="/riwayat" className="font-medium hover:text-neutral-900">
           Lihat Riwayat Rekomendasi
         </Link>
-        <span className="text-neutral-300">•</span>
+        <span className="text-neutral-300">â€¢</span>
         <Link href="/kuis" className="font-medium hover:text-neutral-900">
           Mulai Kuis
         </Link>
-        <span className="text-neutral-300">•</span>
+        <span className="text-neutral-300">â€¢</span>
         <LogoutButton />
       </div>
     </main>

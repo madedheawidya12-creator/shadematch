@@ -81,7 +81,7 @@ export default async function HasilDetailPage({
   const skinTypeKey = profile.skinType.toLowerCase();
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-8 px-4 py-12 sm:px-6 sm:py-16">
+    <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-5xl flex-col gap-8 px-4 py-12 sm:px-6 sm:py-16">
       <header className="space-y-2">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
           Hasil Rekomendasi
@@ -161,7 +161,7 @@ export default async function HasilDetailPage({
                 </p>
                 <p className="text-xs text-neutral-600">{product.name}</p>
                 <p className="text-sm font-semibold text-neutral-900">
-                  {shade.code} — {shade.name}
+                  {shade.code} â€” {shade.name}
                 </p>
                 <p className="text-sm font-bold text-neutral-900">
                   IDR {product.price.toLocaleString("id-ID")}
@@ -222,15 +222,15 @@ export default async function HasilDetailPage({
         <Link href="/dashboard" className="font-medium hover:text-neutral-900">
           Kembali ke Menu
         </Link>
-        <span className="text-neutral-300">•</span>
+        <span className="text-neutral-300">â€¢</span>
         <Link href="/riwayat" className="font-medium hover:text-neutral-900">
           Riwayat Rekomendasi
         </Link>
-        <span className="text-neutral-300">•</span>
+        <span className="text-neutral-300">â€¢</span>
         <Link href="/favorite" className="font-medium hover:text-neutral-900">
           Favorit
         </Link>
-        <span className="text-neutral-300">•</span>
+        <span className="text-neutral-300">â€¢</span>
         <LogoutButton />
       </div>
     </main>

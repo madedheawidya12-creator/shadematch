@@ -1,31 +1,82 @@
 @import "tailwindcss";
 
 /*
-  Design token ShadeMatch: hitam-putih elegan + satu aksen rose gold lembut.
-  Warna swatch shade tetap menjadi sumber warna utama di halaman.
-  Semua token didefinisikan di satu tempat ini (Tailwind v4 @theme).
+  Design token ShadeMatch (Tailwind v4 @theme — satu sumber kebenaran).
+  Mode terang saja: krem/ivory hangat, hitam arang, aksen rose gold,
+  dan satu gradasi lembut peach -> rose.
 */
 @theme {
-  --color-ink: #0a0a0a;
-  --color-paper: #fafafa;
+  --color-cream: #fbf7f2;
+  --color-ivory: #f6efe6;
+  --color-sand: #ede2d4;
+  --color-ink: #1c1917;
+  --color-ink-soft: #57534e;
+  --color-paper: #fbf7f2;
   --color-accent: #b76e79;
   --color-accent-deep: #8f4f58;
-  --color-accent-soft: #f6e7e8;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
-    serif;
+  --color-accent-soft: #f6e3e2;
+  --color-peach: #f7c9b6;
+  --color-blush: #e8a2ad;
+  --color-rose: #d98a9a;
+
+  /* Tipografi diisi oleh next/font di app/layout.tsx */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-playfair), "Iowan Old Style", Georgia, serif;
+
+  --shadow-soft: 0 24px 60px -28px rgba(60, 40, 30, 0.28);
+  --shadow-card: 0 10px 30px -18px rgba(60, 40, 30, 0.22);
+  --shadow-glow: 0 14px 36px -12px rgba(183, 110, 121, 0.55);
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-cream);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
 }
 
-/*
-  Animasi halus untuk landing page (fade + slide ke atas).
-  Durasi 300-500 ms; stagger diatur per elemen lewat animation-delay.
-*/
+/* Judul dengan gradasi peach -> rose (dipakai hemat, untuk aksen kata). */
+@utility text-gradient-rose {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent-deep),
+    var(--color-accent) 55%,
+    var(--color-rose)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animasi CSS: float ambient untuk botol/swatch dan marquee brand. */
+@keyframes sm-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes sm-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.anim-float {
+  animation: sm-float 6s ease-in-out infinite;
+}
+
+.anim-marquee {
+  animation: sm-marquee 32s linear infinite;
+}
+
+/* Fade-up ringan untuk elemen yang tidak memakai framer-motion. */
 @keyframes sm-fade-up {
   from {
     opacity: 0;
@@ -43,6 +94,8 @@ body {
 
 /* Hormati preferensi pengguna mengurangi gerak. */
 @media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-marquee,
   .anim-fade-up {
     animation: none !important;
     opacity: 1 !important;
@@ -55,5 +108,6 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

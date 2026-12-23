@@ -7,7 +7,7 @@ export default async function QuizPage() {
   if (!session?.user) redirect("/login");
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-8 px-6 py-16">
+    <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-md flex-col justify-center gap-8 px-6 py-16">
       <div className="space-y-2">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
           Kuis Profil Kulit

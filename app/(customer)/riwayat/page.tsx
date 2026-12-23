@@ -43,7 +43,7 @@ export default async function RiwayatPage() {
   );
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center gap-6 px-6 py-16">
+    <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-5xl flex-col justify-center gap-6 px-6 py-16">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
         Area Customer
       </p>
@@ -129,15 +129,15 @@ export default async function RiwayatPage() {
         <Link href="/dashboard" className="font-medium hover:text-neutral-900">
           Kembali ke Menu
         </Link>
-        <span className="text-neutral-300">•</span>
+        <span className="text-neutral-300">â€¢</span>
         <Link href="/favorite" className="font-medium hover:text-neutral-900">
           Lihat Favorit
         </Link>
-        <span className="text-neutral-300">•</span>
+        <span className="text-neutral-300">â€¢</span>
         <Link href="/kuis" className="font-medium hover:text-neutral-900">
           Mulai Kuis
         </Link>
-        <span className="text-neutral-300">•</span>
+        <span className="text-neutral-300">â€¢</span>
         <LogoutButton />
       </div>
     </main>

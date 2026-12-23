@@ -23,7 +23,7 @@ export function LoginForm({ portal }: { portal: "customer" | "admin" }) {
           type="email"
           autoComplete="email"
           required
-          className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 outline-none focus:border-neutral-900"
+          className="w-full rounded-xl border border-ink/15 bg-cream/60 px-3.5 py-2.5 text-sm text-ink outline-none transition duration-200 focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/20"
         />
       </div>
 
@@ -37,7 +37,7 @@ export function LoginForm({ portal }: { portal: "customer" | "admin" }) {
           type="password"
           autoComplete="current-password"
           required
-          className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 outline-none focus:border-neutral-900"
+          className="w-full rounded-xl border border-ink/15 bg-cream/60 px-3.5 py-2.5 text-sm text-ink outline-none transition duration-200 focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/20"
         />
       </div>
 
@@ -50,7 +50,7 @@ export function LoginForm({ portal }: { portal: "customer" | "admin" }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-neutral-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:opacity-60"
+        className="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-cream shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-ink/90 hover:shadow-glow disabled:opacity-60 disabled:hover:translate-y-0"
       >
         {pending ? "Memproses..." : "Masuk"}
       </button>

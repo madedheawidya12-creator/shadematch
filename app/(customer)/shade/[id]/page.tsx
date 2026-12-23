@@ -42,13 +42,13 @@ export default async function ShadeDetailPage({
   const brand = product.brand;
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col gap-6 px-4 py-12 sm:px-6 sm:py-16">
+    <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-2xl flex-col gap-6 px-4 py-12 sm:px-6 sm:py-16">
       <div>
         <Link
           href="/favorite"
           className="text-xs font-medium text-neutral-500 hover:text-neutral-900"
         >
-          ← Kembali ke Favorit
+          â† Kembali ke Favorit
         </Link>
       </div>
 
@@ -60,7 +60,7 @@ export default async function ShadeDetailPage({
           {shade.name}
         </h1>
         <p className="text-sm text-neutral-600">
-          {product.name} · Kode {shade.code}
+          {product.name} Â· Kode {shade.code}
         </p>
       </header>
 
@@ -128,7 +128,7 @@ export default async function ShadeDetailPage({
           <div className="col-span-2">
             <dt className="text-xs text-neutral-500">Nilai CIELAB</dt>
             <dd className="font-medium text-neutral-900">
-              L* {shade.labL} · a* {shade.labA} · b* {shade.labB}
+              L* {shade.labL} Â· a* {shade.labA} Â· b* {shade.labB}
             </dd>
           </div>
         </dl>
@@ -142,7 +142,7 @@ export default async function ShadeDetailPage({
         <Link href="/dashboard" className="font-medium hover:text-neutral-900">
           Kembali ke Menu
         </Link>
-        <span className="text-neutral-300">•</span>
+        <span className="text-neutral-300">â€¢</span>
         <Link href="/riwayat" className="font-medium hover:text-neutral-900">
           Riwayat Rekomendasi
         </Link>

@@ -33,12 +33,12 @@ export default async function CustomerDashboardPage() {
   });
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center gap-8 px-6 py-16">
+    <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-2xl flex-col justify-center gap-8 px-6 py-16">
       <div className="space-y-2">
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
-          ShadeMatch
+        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent-deep">
+          Ruang Customer
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight">
+        <h1 className="font-display text-3xl tracking-tight">
           Halo, {session.user.name}.
         </h1>
         <p className="text-sm text-neutral-600">

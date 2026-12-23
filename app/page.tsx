@@ -1,17 +1,15 @@
 import { prisma } from "@/lib/db";
 import { labFromDepth, labToHex } from "@/lib/recommender/color";
 import { DEPTH_OPTIONS } from "@/lib/quiz-options";
-import { Hero } from "@/components/landing/hero";
+import { Hero, type SwatchItem } from "@/components/landing/hero";
+import { BrandMarquee } from "@/components/landing/brand-marquee";
 import {
   BrandPartners,
   type BrandCardData,
 } from "@/components/landing/brand-partners";
-import {
-  HowItWorks,
-  type LandingStats,
-} from "@/components/landing/how-it-works";
+import { HowItWorks } from "@/components/landing/how-it-works";
+import { Stats, type LandingStats } from "@/components/landing/stats";
 import { SiteFooter } from "@/components/landing/site-footer";
-import type { SwatchItem } from "@/components/landing/swatch-strip";
 
 // Landing page membaca data katalog segar dari database setiap request.
 export const dynamic = "force-dynamic";
@@ -141,11 +139,13 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-cream">
       <Hero swatches={swatches} />
+      <BrandMarquee brands={brands.map((brand) => brand.name)} />
       <main className="flex-1">
         <BrandPartners brands={brands} />
-        <HowItWorks stats={stats} />
+        <HowItWorks />
+        <Stats stats={stats} />
       </main>
       <SiteFooter />
     </div>
