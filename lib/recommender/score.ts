@@ -47,7 +47,16 @@ export function scoreKulit(userSkinTypes: string[], shadeSkinTypes: string[]): n
   return 0;
 }
 
-// 4. Skor finish: biner 1/0.
+// 4. Skor undertone: biner 1/0.
+//    Kategori shade harus sama dengan input (case-insensitive, karena DB menyimpan uppercase).
+//    Warna target sudah memakai undertone untuk arah hue; komponen ini menjaga kategori tetap sesuai.
+export function scoreUndertone(inputUndertone: string, shadeUndertone: string): number {
+  return inputUndertone.trim().toLowerCase() === shadeUndertone.trim().toLowerCase()
+    ? 1
+    : 0;
+}
+
+// 5. Skor finish: biner 1/0.
 //    1 jika shade.finish === finishChoice, selainnya 0.
 //    Jika user tidak memilih finish, skor ini diabaikan (diluar rumus).
 export function scoreFinish(shadeFinish: string | undefined, finishChoice: string | undefined): number {

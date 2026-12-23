@@ -2,20 +2,15 @@ import { describe, expect, test } from "vitest";
 import { formatScore, normalizeScore } from "../score-format";
 
 describe("score-format", () => {
-  test("mengonversi skor 0-1 dari recommender ke skala 0-100", () => {
-    expect(normalizeScore(0.8)).toBe(80);
-    expect(formatScore(0.8)).toBe("80.0");
+  test("menerima skor 0-100 dari recommender tanpa mengalikan lagi", () => {
+    expect(normalizeScore(92)).toBe(92);
+    expect(formatScore(92)).toBe("92.0");
   });
 
-  test("membulatkan ke satu desimal", () => {
-    expect(normalizeScore(0.8567)).toBe(85.7);
-    expect(formatScore(0.8567)).toBe("85.7");
-  });
-
-  test("nilai yang sudah 0-100 tidak dikali lagi", () => {
-    expect(normalizeScore(80)).toBe(80);
-    expect(formatScore(80)).toBe("80.0");
-    expect(formatScore(85.55)).toBe("85.6");
+  test("membulatkan ke satu desimal tanpa menghilangkan presisi", () => {
+    expect(normalizeScore(81.26)).toBe(81.3);
+    expect(formatScore(81.26)).toBe("81.3");
+    expect(formatScore(93.7)).toBe("93.7");
   });
 
   test("nilai di luar rentang di-clamp 0-100 dan nilai tidak valid jadi 0", () => {
@@ -23,6 +18,8 @@ describe("score-format", () => {
     expect(normalizeScore(-5)).toBe(0);
     expect(formatScore(Number.NaN)).toBe("0.0");
     expect(formatScore(0)).toBe("0.0");
-    expect(formatScore(1)).toBe("100.0");
+    // Skor rendah 1 tetap 1/100, bukan dianggap skala 0-1 menjadi 100.
+    expect(formatScore(1)).toBe("1.0");
+    expect(formatScore(1.4)).toBe("1.4");
   });
 });

@@ -12,6 +12,7 @@ import {
   scoreColor as scoreColorFn,
   scoreHarga,
   scoreKulit,
+  scoreUndertone,
   scoreFinish,
   isFinishChosen,
   computeSubtotal,
@@ -82,6 +83,13 @@ describe("score.ts - fungsi skor", () => {
 
   test("scoreKulit: tidak ada overlap → 0", () => {
     expect(scoreKulit(["dry"], ["oily"])).toBe(0);
+  });
+
+  test("scoreUndertone: cocok case-insensitive → 1, beda kategori → 0", () => {
+    expect(scoreUndertone("warm", "WARM")).toBe(1);
+    expect(scoreUndertone("Warm", "warm")).toBe(1);
+    expect(scoreUndertone("warm", "NEUTRAL")).toBe(0);
+    expect(scoreUndertone("neutral", "OLIVE")).toBe(0);
   });
 
   test("scoreFinish: finish match → 1", () => {
@@ -207,5 +215,119 @@ describe("recommend.ts - pipeline rekomendasi", () => {
     // reason harus berisi teks
     expect(typeof r.reason).toBe("string");
     expect(r.reason.length).toBeGreaterThan(0);
+  });
+
+  test("recommend: undertone beda tidak dapat bobot penuh dan alasan tidak mengklaim cocok", () => {
+    const target = labFromDepth(2, "warm");
+    const base = {
+      labL: target.L,
+      labA: target.a,
+      labB: target.b,
+      price: 400000,
+      skinTypes: ["dry"],
+      finish: "natural",
+      depth: 5,
+    };
+    const input: QuizInput = {
+      depth: 2,
+      undertone: "warm",
+      skinType: ["dry"],
+      budgetMax: 500000,
+      finish: undefined,
+    };
+    const warm = makeShade({ ...base, id: "warm", undertone: "WARM" });
+    const neutral = makeShade({ ...base, id: "neutral", undertone: "NEUTRAL" });
+
+    const result = recommend(input, [warm, neutral]);
+    expect(result).toHaveLength(2);
+    expect(result[0].shade.id).toBe("warm");
+    expect(result[0].score).toBeGreaterThan(result[1].score);
+    expect(result[0].reason).toContain("Undertone Warm cocok");
+    expect(result[1].reason).toContain(
+      "Undertone shade Neutral kurang sesuai dengan Warm",
+    );
+    expect(result[1].reason).not.toContain("Undertone Warm cocok");
+  });
+
+  test("recommend: skor 0-100 satu desimal tidak dibulatkan ke kelipatan 10", () => {
+    const target = labFromDepth(2, "warm");
+    const shade = makeShade({
+      id: "decimal",
+      undertone: "WARM",
+      labL: target.L,
+      labA: target.a,
+      labB: target.b,
+      price: 300000,
+      skinTypes: ["dry"],
+      finish: "natural",
+      depth: 2,
+    });
+    const input: QuizInput = {
+      depth: 2,
+      undertone: "warm",
+      skinType: ["dry"],
+      budgetMax: 500000,
+      finish: undefined,
+    };
+
+    const [result] = recommend(input, [shade]);
+    // total = 0.50 + 0.20 + 0.15 + 0.10*(1 - 300000/500000) = 0.89
+    // dinormalisasi /0.95 = 0.936842... -> 93.7
+    expect(result.score).toBe(93.7);
+    expect(result.score % 10).not.toBe(0);
+  });
+
+  test("recommend: tie-break skor sama memilih Delta E terkecil sebelum ID", () => {
+    const target = labFromDepth(2, "warm");
+    const common = {
+      undertone: "WARM" as const,
+      labA: target.a,
+      labB: target.b,
+      price: 300000,
+      skinTypes: ["dry"],
+      finish: "natural",
+      depth: 2,
+    };
+    const input: QuizInput = {
+      depth: 2,
+      undertone: "warm",
+      skinType: ["dry"],
+      budgetMax: 500000,
+      finish: undefined,
+    };
+    // Keduanya Delta E <= 2 sehingga skor warna sama-sama 1 dan skor akhir sama.
+    const far = makeShade({ ...common, id: "a-far", labL: target.L + 1.5 });
+    const near = makeShade({ ...common, id: "z-near", labL: target.L });
+
+    const result = recommend(input, [far, near]);
+    expect(result[0].score).toBe(result[1].score);
+    expect(result[0].shade.id).toBe("z-near");
+  });
+
+  test("recommend: tie-break skor dan Delta E sama memilih harga termurah sebelum ID", () => {
+    const target = labFromDepth(2, "warm");
+    const common = {
+      undertone: "WARM" as const,
+      labL: target.L,
+      labA: target.a,
+      labB: target.b,
+      skinTypes: ["dry"],
+      finish: "natural",
+      depth: 2,
+    };
+    const input: QuizInput = {
+      depth: 2,
+      undertone: "warm",
+      skinType: ["dry"],
+      budgetMax: 1_000_000_000,
+      finish: undefined,
+    };
+    // Budget sangat besar membuat selisih harga kecil tidak mengubah skor setelah pembulatan.
+    const expensive = makeShade({ ...common, id: "a-expensive", price: 200000 });
+    const cheap = makeShade({ ...common, id: "z-cheap", price: 100000 });
+
+    const result = recommend(input, [expensive, cheap]);
+    expect(result[0].score).toBe(result[1].score);
+    expect(result[0].shade.id).toBe("z-cheap");
   });
 });

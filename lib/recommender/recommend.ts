@@ -7,11 +7,10 @@ import {
   scoreColor,
   scoreHarga,
   scoreKulit,
+  scoreUndertone,
   scoreFinish,
   isFinishChosen,
   WEIGHTS,
-  DELTA_E,
-  FINISH_OPTIONS,
 } from "./score";
 import type { Shade } from "@/lib/generated/prisma/client";
 
@@ -67,20 +66,31 @@ function generateReason(
   warnaScore: number,
   kulitScore: number,
   finishScore: number,
+  undertoneScore: number,
   undertone: string,
+  inputDepth: number,
   shade: ShadeWithScore
 ): string {
   const undertoneLabel = undertone.charAt(0).toUpperCase() + undertone.slice(1);
-  const depthLabel = DEPTH_LABELS[shade.depth - 1] || "";
+  const shadeUndertoneLabel =
+    shade.undertone.charAt(0).toUpperCase() +
+    shade.undertone.slice(1).toLowerCase();
+  // Label depth mengikuti input kuis, bukan metadata shade, agar tidak menyesatkan
+  // ketika data shade punya depth yang berbeda dari LAB-nya.
+  const depthLabel = DEPTH_LABELS[Math.round(inputDepth) - 1] || "";
 
-  let reason = "";
+  const undertoneReason = undertoneScore > 0
+    ? `Undertone ${undertoneLabel} cocok`
+    : `Undertone shade ${shadeUndertoneLabel} kurang sesuai dengan ${undertoneLabel}`;
+
+  let reason = undertoneReason;
 
   if (warnaScore >= 0.8) {
-    reason = `Undertone ${undertoneLabel} cocok, selisih warna kecil`;
+    reason += ", selisih warna kecil";
   } else if (warnaScore >= 0.5) {
-    reason = `Undertone ${undertoneLabel} cocok, selisih warna sedang`;
+    reason += ", selisih warna sedang";
   } else {
-    reason = `Undertone ${undertoneLabel} cocok, selisih warna besar`;
+    reason += ", selisih warna besar";
   }
 
   if (kulitScore) {
@@ -128,15 +138,17 @@ export function recommend(
     // c. Skor jenis kulit (default 0 jika skinTypes undefined)
     const kulitScore = shade.skinTypes !== undefined ? scoreKulit(input.skinType, shade.skinTypes) : 0;
 
-    // d. Skor finish
+    // d. Skor undertone: bandingkan kategori shade dengan input (bukan konstanta 1).
+    const undertoneScore = scoreUndertone(input.undertone, shade.undertone);
+
+    // e. Skor finish
     const finishChosen = isFinishChosen(input.finish);
     const finishScore = finishChosen ? scoreFinish(shade.finish, input.finish) : 0;
 
-    // e. Gabungan bobot sesuai PRD 7 point 3:
+    // f. Gabungan bobot sesuai PRD 7 point 3:
     // skor = 0.50*warna + 0.20*undertone + 0.15*jenis_kulit + 0.10*harga + 0.05*finish
-    //undertone dianggap "1" (sudah sesuai karena target warna dibuat dari undertone tersebut).
     let total = WEIGHTS.warna * warnaScore + // 0.50
-      WEIGHTS.undertone * 1 + // 0.20
+      WEIGHTS.undertone * undertoneScore + // 0.20
       WEIGHTS.kulit * kulitScore + // 0.15
       WEIGHTS.harga * hargaScore; // 0.10
 
@@ -148,31 +160,45 @@ export function recommend(
       total = total / 0.95;
     }
 
-    // f. Final score 0-100, 1 desimal
-    const rawScore = Math.round(total * 100) / 100;
-    const displayScore = Math.round(rawScore * 10) / 10;
+    // g. Final score 0-100, satu desimal (0.93684 -> 93.7).
+    const displayScore = Math.round(total * 1000) / 10;
 
-    // g. Alasan
-    const reason = generateReason(warnaScore, kulitScore, finishScore > 0 ? 1 : 0, input.undertone, shade);
+    // h. Alasan
+    const reason = generateReason(
+      warnaScore,
+      kulitScore,
+      finishScore > 0 ? 1 : 0,
+      undertoneScore,
+      input.undertone,
+      input.depth,
+      shade,
+    );
 
-    return { shade, score: displayScore, reason };
+    return { shade, score: displayScore, reason, deltaE: de };
   });
 
-  // 4. Urutkan descending skor, lalu tie-break berdasarkan ID shade.
-  // Karena skor adalah floating point, exact ties jarang terjadi;
-  // ID shade digunakan sebagai deterministik tie-break kedua.
+  // 4. Urutkan descending skor, lalu tie-break sesuai PRD:
+  //    Delta E terkecil -> harga termurah -> ID shade (deterministik).
   results.sort((a, b) => {
-    // Pertama: skor numerik descending
     if (b.score !== a.score) return b.score - a.score;
 
-    // Tie-break: ID shade (semakin kecil ID, semakin dulu urutan)
+    if (a.deltaE !== b.deltaE) return a.deltaE - b.deltaE;
+
+    const priceA = a.shade.price ?? Number.POSITIVE_INFINITY;
+    const priceB = b.shade.price ?? Number.POSITIVE_INFINITY;
+    if (priceA !== priceB) return priceA - priceB;
+
     if (a.shade.id < b.shade.id) return -1;
     if (a.shade.id > b.shade.id) return 1;
     return 0;
   });
 
-  // 5. Ambil 5 teratas
-  return results.slice(0, 5);
+  // 5. Ambil 5 teratas (buang field internal deltaE dari output)
+  return results.slice(0, 5).map(({ shade, score, reason }) => ({
+    shade,
+    score,
+    reason,
+  }));
 }
 
 export default recommend;
