@@ -1,17 +1,59 @@
 @import "tailwindcss";
 
 /*
-  Palet dasar ShadeMatch: hitam-putih ala Sephora, tanpa aksen warna
-  agar swatch shade menjadi satu-satunya sumber warna di halaman.
+  Design token ShadeMatch: hitam-putih elegan + satu aksen rose gold lembut.
+  Warna swatch shade tetap menjadi sumber warna utama di halaman.
+  Semua token didefinisikan di satu tempat ini (Tailwind v4 @theme).
 */
 @theme {
   --color-ink: #0a0a0a;
   --color-paper: #fafafa;
+  --color-accent: #b76e79;
+  --color-accent-deep: #8f4f58;
+  --color-accent-soft: #f6e7e8;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    serif;
 }
 
 body {
   background: var(--color-paper);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+  Animasi halus untuk landing page (fade + slide ke atas).
+  Durasi 300-500 ms; stagger diatur per elemen lewat animation-delay.
+*/
+@keyframes sm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-fade-up {
+  animation: sm-fade-up 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hormati preferensi pengguna mengurangi gerak. */
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

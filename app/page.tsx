@@ -1,44 +1,153 @@
-import Link from "next/link";
+import { prisma } from "@/lib/db";
+import { labFromDepth, labToHex } from "@/lib/recommender/color";
+import { DEPTH_OPTIONS } from "@/lib/quiz-options";
+import { Hero } from "@/components/landing/hero";
+import {
+  BrandPartners,
+  type BrandCardData,
+} from "@/components/landing/brand-partners";
+import {
+  HowItWorks,
+  type LandingStats,
+} from "@/components/landing/how-it-works";
+import { SiteFooter } from "@/components/landing/site-footer";
+import type { SwatchItem } from "@/components/landing/swatch-strip";
 
-export default function HomePage() {
+// Landing page membaca data katalog segar dari database setiap request.
+export const dynamic = "force-dynamic";
+
+const FINISH_LABEL: Record<string, string> = {
+  MATTE: "Matte",
+  NATURAL: "Natural",
+  DEWY: "Dewy",
+};
+
+// Segmen harga berdasarkan rata-rata harga produk brand.
+function priceSegment(average: number): string {
+  if (average >= 400_000) return "Premium";
+  if (average >= 200_000) return "Menengah";
+  return "Terjangkau";
+}
+
+// Format ringkas: Rp90rb / Rp1,2jt (angka dummy selalu kelipatan ribuan).
+function formatRupiah(value: number): string {
+  if (value >= 1_000_000) {
+    return `Rp${(value / 1_000_000).toLocaleString("id-ID")}jt`;
+  }
+  return `Rp${Math.round(value / 1_000).toLocaleString("id-ID")}rb`;
+}
+
+// Finish yang paling banyak dipakai produk brand; seri dipecah alfabetis
+// agar hasilnya deterministik.
+function dominantFinish(products: readonly { finish: string }[]): string {
+  const counts = new Map<string, number>();
+  for (const product of products) {
+    counts.set(product.finish, (counts.get(product.finish) ?? 0) + 1);
+  }
+  const top = [...counts.entries()].sort(
+    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+  )[0];
+  return top ? (FINISH_LABEL[top[0]] ?? top[0]) : "Natural";
+}
+
+// Satu shade representatif per depth untuk deretan swatch hero.
+// Jika database belum terisi, isi kekurangan dengan warna hasil rumus LAB.
+async function getHeroSwatches(): Promise<SwatchItem[]> {
+  const rows = await prisma.shade.findMany({
+    distinct: ["depth"],
+    orderBy: [{ depth: "asc" }, { code: "asc" }],
+    select: { depth: true, code: true, name: true, hex: true },
+  });
+  const byDepth = new Map(rows.map((row) => [row.depth, row]));
+
+  return DEPTH_OPTIONS.map((option) => {
+    const row = byDepth.get(option.depth);
+    if (row) {
+      return {
+        depth: row.depth,
+        code: row.code,
+        name: row.name,
+        hex: row.hex,
+      };
+    }
+    const { L, a, b } = labFromDepth(option.depth, "neutral");
+    return {
+      depth: option.depth,
+      code: `D${option.depth}`,
+      name: option.name,
+      hex: labToHex(L, a, b),
+    };
+  });
+}
+
+async function getBrandCards(): Promise<BrandCardData[]> {
+  const brandRows = await prisma.brand.findMany({
+    orderBy: { name: "asc" },
+    include: {
+      products: {
+        select: {
+          price: true,
+          finish: true,
+          _count: { select: { shades: true } },
+        },
+      },
+    },
+  });
+
+  return brandRows
+    .filter((brand) => brand.products.length > 0)
+    .map((brand) => {
+      const prices = brand.products.map((product) => product.price);
+      const min = Math.min(...prices);
+      const max = Math.max(...prices);
+      const average = prices.reduce((sum, price) => sum + price, 0) / prices.length;
+      const shadeCount = brand.products.reduce(
+        (sum, product) => sum + product._count.shades,
+        0,
+      );
+
+      return {
+        name: brand.name,
+        segment: priceSegment(average),
+        priceRangeLabel:
+          min === max
+            ? formatRupiah(min)
+            : `${formatRupiah(min)} – ${formatRupiah(max)}`,
+        dominantFinish: dominantFinish(brand.products),
+        shadeCount,
+      };
+    });
+}
+
+async function getStats(): Promise<LandingStats> {
+  const [brandCount, shadeCount, depthGroups] = await Promise.all([
+    prisma.brand.count(),
+    prisma.shade.count(),
+    prisma.shade.groupBy({ by: ["depth"] }),
+  ]);
+
+  return {
+    brandCount,
+    shadeCount,
+    depthCount: depthGroups.length,
+  };
+}
+
+export default async function HomePage() {
+  const [swatches, brands, stats] = await Promise.all([
+    getHeroSwatches(),
+    getBrandCards(),
+    getStats(),
+  ]);
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-6 px-6 py-16">
-      <p className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
-        ShadeMatch
-      </p>
-      <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-        Temukan shade yang benar-benar cocok.
-      </h1>
-      <p className="max-w-lg text-base leading-relaxed text-neutral-600">
-        Jawab lima pertanyaan singkat tentang kulit Anda, lalu lihat lima shade
-        foundation dan concealer teratas beserta alasan kecocokannya. Semua data
-        di aplikasi ini dummy untuk keperluan pembelajaran.
-      </p>
-      <div className="flex flex-wrap items-center gap-3">
-        <Link
-          href="/daftar"
-          className="rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-700"
-        >
-          Mulai kuis kulit
-        </Link>
-        <Link
-          href="/login"
-          className="rounded-full border border-neutral-300 px-6 py-3 text-sm font-medium transition hover:border-neutral-900"
-        >
-          Masuk
-        </Link>
-      </div>
-      <footer className="mt-8 space-y-1 text-xs text-neutral-400">
-        <p>
-          Proyek UAS AI dalam Bisnis. Tidak berafiliasi dengan Sephora atau
-          merek apa pun.
-        </p>
-        <p>
-          <Link href="/admin/login" className="underline hover:text-neutral-700">
-            Login Admin
-          </Link>
-        </p>
-      </footer>
-    </main>
+    <div className="flex min-h-screen flex-col">
+      <Hero swatches={swatches} />
+      <main className="flex-1">
+        <BrandPartners brands={brands} />
+        <HowItWorks stats={stats} />
+      </main>
+      <SiteFooter />
+    </div>
   );
 }
