@@ -16,7 +16,7 @@ export default async function QuizPage() {
           Temukan Shade Anda
         </h1>
         <p className="text-sm leading-relaxed text-ink-soft">
-          Lima langkah singkat untuk mendapatkan rekomendasi shade yang paling
+          Enam langkah singkat untuk mendapatkan rekomendasi shade yang paling
           mendekati warna kulit Anda.
         </p>
       </header>

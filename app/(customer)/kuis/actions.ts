@@ -28,7 +28,7 @@ export async function submitQuizAction(
     };
   }
 
-  const { depth, undertone, skinType, budgetMax, finish } = parsed.data;
+  const { category, depth, undertone, skinType, budgetMax, finish } = parsed.data;
   const finishValue = finish || undefined;
 
   const dbShades = await prisma.shade.findMany({
@@ -41,10 +41,12 @@ export async function submitQuizAction(
     price: shade.product.price,
     skinTypes: shade.product.skinTypes.map((type) => type.toLowerCase()),
     finish: shade.product.finish.toLowerCase(),
+    category: shade.product.category.toLowerCase(),
   }));
 
   const recommendations = recommend(
     {
+      category,
       depth,
       undertone,
       skinType: [skinType],
@@ -57,6 +59,7 @@ export async function submitQuizAction(
   const profile = await prisma.skinProfile.create({
     data: {
       userId: session.user.id,
+      category: category.toUpperCase() as "FOUNDATION" | "CONCEALER",
       depth,
       undertone: undertone.toUpperCase() as "WARM" | "COOL" | "NEUTRAL" | "OLIVE",
       skinType: skinType.toUpperCase() as

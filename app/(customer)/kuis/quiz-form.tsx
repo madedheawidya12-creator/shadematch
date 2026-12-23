@@ -14,6 +14,19 @@ const DEPTH_CARDS = DEPTH_OPTIONS.map((option) => {
   return { ...option, hex: labToHex(L, a, b) };
 });
 
+const CATEGORY_OPTIONS = [
+  {
+    value: "foundation",
+    label: "Foundation",
+    description: "Meratakan warna kulit wajah secara keseluruhan.",
+  },
+  {
+    value: "concealer",
+    label: "Concealer",
+    description: "Menutup noda dan area tertentu dengan coverage lebih pekat.",
+  },
+] as const;
+
 const UNDERTONE_OPTIONS = [
   {
     value: "warm",
@@ -43,6 +56,7 @@ const UNDERTONE_SWATCHES = UNDERTONE_OPTIONS.map((option) => {
 });
 
 type QuizState = {
+  category: string;
   depth: string;
   undertone: string;
   skinType: string;
@@ -51,6 +65,7 @@ type QuizState = {
 };
 
 const INITIAL_STATE: QuizState = {
+  category: "",
   depth: "",
   undertone: "",
   skinType: "",
@@ -79,19 +94,23 @@ export function QuizForm() {
   }
 
   function validateStep(): boolean {
-    if (step === 1 && !answers.depth) {
+    if (step === 1 && !answers.category) {
+      setError("Pilih jenis produk: Foundation atau Concealer.");
+      return false;
+    }
+    if (step === 2 && !answers.depth) {
       setError("Pilih kartu depth yang paling mendekati warna kulit Anda.");
       return false;
     }
-    if (step === 2 && !answers.undertone) {
+    if (step === 3 && !answers.undertone) {
       setError("Pilih undertone kulit Anda atau 'Saya tidak tahu'.");
       return false;
     }
-    if (step === 3 && !answers.skinType) {
+    if (step === 4 && !answers.skinType) {
       setError("Pilih jenis kulit Anda.");
       return false;
     }
-    if (step === 4) {
+    if (step === 5) {
       const budget = Number(answers.budgetMax);
       if (!Number.isFinite(budget) || budget <= 0) {
         setError("Masukkan budget maksimal yang valid (lebih dari 0).");
@@ -103,7 +122,7 @@ export function QuizForm() {
 
   async function handleNext() {
     if (!validateStep()) return;
-    if (step < 5) {
+    if (step < 6) {
       goToStep(step + 1);
       return;
     }
@@ -114,6 +133,7 @@ export function QuizForm() {
     setPending(true);
     try {
       const result = await submitQuizAction({
+        category: answers.category,
         depth: Number(answers.depth),
         undertone,
         skinType: answers.skinType,
@@ -181,21 +201,21 @@ export function QuizForm() {
       {/* Progress bar beranimasi */}
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-medium text-ink">Langkah {step} dari 5</span>
-          <span className="text-ink-soft">{Math.round((step / 5) * 100)}%</span>
+          <span className="font-medium text-ink">Langkah {step} dari 6</span>
+          <span className="text-ink-soft">{Math.round((step / 6) * 100)}%</span>
         </div>
         <div
           className="h-2 w-full overflow-hidden rounded-full bg-ink/10"
           role="progressbar"
           aria-valuemin={1}
-          aria-valuemax={5}
+          aria-valuemax={6}
           aria-valuenow={step}
           aria-label="Kemajuan kuis"
         >
           <motion.div
             className="h-full w-full origin-left rounded-full bg-gradient-to-r from-accent via-rose to-peach"
             initial={reduceMotion ? false : { scaleX: 0 }}
-            animate={{ scaleX: step / 5 }}
+            animate={{ scaleX: step / 6 }}
             transition={{ duration: 0.45, ease: EASE }}
           />
         </div>
@@ -211,6 +231,49 @@ export function QuizForm() {
           exit="exit"
         >
           {step === 1 ? (
+            <div className="space-y-5">
+              <div className="space-y-1.5">
+                <h2 className="font-display text-2xl tracking-tight">
+                  Jenis produk
+                </h2>
+                <p className="text-sm text-ink-soft">
+                  Pilih produk yang ingin Anda cari shade-nya.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {CATEGORY_OPTIONS.map((option) => {
+                  const selected = answers.category === option.value;
+                  return (
+                    <motion.button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => update("category", option.value)}
+                      whileHover={hoverLift}
+                      whileTap={tapScale}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
+                      className={`relative flex h-full flex-col items-start gap-2 rounded-2xl border-2 p-4 pr-10 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-cream ${
+                        selected
+                          ? "border-accent bg-accent-soft/50 shadow-card ring-2 ring-accent/20"
+                          : "border-ink/10 bg-white/70 hover:border-accent/50 hover:shadow-card"
+                      }`}
+                    >
+                      {selected ? checkBadge : null}
+                      <span className="font-display text-xl leading-tight text-ink">
+                        {option.label}
+                      </span>
+                      <span className="text-xs leading-relaxed text-ink-soft">
+                        {option.description}
+                      </span>
+                    </motion.button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
+          {step === 2 ? (
             <div className="space-y-5">
               <div className="space-y-1.5">
                 <h2 className="font-display text-2xl tracking-tight">
@@ -266,7 +329,7 @@ export function QuizForm() {
             </div>
           ) : null}
 
-          {step === 2 ? (
+          {step === 3 ? (
             <div className="space-y-5">
               <div className="space-y-1.5">
                 <h2 className="font-display text-2xl tracking-tight">
@@ -371,7 +434,7 @@ export function QuizForm() {
             </div>
           ) : null}
 
-          {step === 3 ? (
+          {step === 4 ? (
             <div className="space-y-4">
               <div className="space-y-1.5">
                 <h2 className="font-display text-2xl tracking-tight">
@@ -397,7 +460,7 @@ export function QuizForm() {
             </div>
           ) : null}
 
-          {step === 4 ? (
+          {step === 5 ? (
             <div className="space-y-4">
               <div className="space-y-1.5">
                 <h2 className="font-display text-2xl tracking-tight">
@@ -420,7 +483,7 @@ export function QuizForm() {
             </div>
           ) : null}
 
-          {step === 5 ? (
+          {step === 6 ? (
             <div className="space-y-4">
               <div className="space-y-1.5">
                 <h2 className="font-display text-2xl tracking-tight">
@@ -488,7 +551,7 @@ export function QuizForm() {
         >
           {pending
             ? "Menyimpan hasil..."
-            : step === 5
+            : step === 6
               ? "Lihat Hasil Rekomendasi"
               : "Lanjut"}
           {!pending ? (

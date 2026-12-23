@@ -109,6 +109,7 @@ model SkinProfile {
   id        String    @id @default(cuid())
   userId    String
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  Category  @default(FOUNDATION)
   depth     Int
   undertone Undertone
   skinType  SkinType

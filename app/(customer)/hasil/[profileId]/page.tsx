@@ -30,6 +30,11 @@ const FINISH_LABELS: Record<string, string> = {
   DEWY: "Dewy",
 };
 
+const CATEGORY_LABELS: Record<string, string> = {
+  FOUNDATION: "Foundation",
+  CONCEALER: "Concealer",
+};
+
 export default async function HasilDetailPage({
   params,
 }: {
@@ -104,7 +109,13 @@ export default async function HasilDetailPage({
         <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent-deep">
           Ringkasan Profil
         </h2>
-        <dl className="mt-4 grid grid-cols-2 gap-4 text-xs sm:grid-cols-4">
+        <dl className="mt-4 grid grid-cols-2 gap-4 text-xs sm:grid-cols-3 lg:grid-cols-5">
+          <div>
+            <dt className="text-ink-soft">Jenis produk</dt>
+            <dd className="mt-1 font-medium text-ink">
+              {CATEGORY_LABELS[profile.category] ?? profile.category}
+            </dd>
+          </div>
           <div>
             <dt className="text-ink-soft">Depth</dt>
             <dd className="mt-1 font-display text-2xl leading-none text-ink">

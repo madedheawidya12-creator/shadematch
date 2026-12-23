@@ -21,6 +21,7 @@ export type ShadeWithScore = Shade & {
   price?: number;
   skinTypes?: string[];
   finish?: string;
+  category?: string;
 };
 
 // Struktur input kuis.
@@ -36,6 +37,8 @@ export type QuizInput = {
   skinType: string[];
   budgetMax: number;
   finish: string | undefined;
+  /** Filter kategori produk sebelum scoring/top-5; opsional untuk kompatibilitas evaluasi lama. */
+  category?: "foundation" | "concealer";
 };
 
 // Struktur output rekomendasi per shade.
@@ -114,9 +117,17 @@ export function recommend(
   input: QuizInput,
   shades: readonly ShadeWithScore[]
 ): Recommendation[] {
-  // 1. Hard filter: buang shade dengan harga di atas budget_max
-  // Jika price undefined, shade difilter out
-  const filtered = shades.filter((s) => s.price !== undefined && s.price <= input.budgetMax);
+  // 1. Hard filter sebelum scoring/top-5:
+  //    - kategori produk harus sesuai pilihan kuis (jika dipilih)
+  //    - buang shade dengan harga di atas budget_max
+  //    Jika price undefined, shade difilter out.
+  const filtered = shades.filter(
+    (s) =>
+      s.price !== undefined &&
+      s.price <= input.budgetMax &&
+      (input.category === undefined ||
+        s.category?.toLowerCase() === input.category.toLowerCase()),
+  );
 
   if (filtered.length === 0) {
     return [];

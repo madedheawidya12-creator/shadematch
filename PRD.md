@@ -46,7 +46,7 @@ Semua angka "sebelum" dan "sesudah" yang bukan dari sumber publik harus ditulis 
 
 **Customer**
 - US-01: Sebagai customer, saya bisa mendaftar dan login agar profil saya tersimpan.
-- US-02: Sebagai customer, saya mengisi kuis (depth, undertone, jenis kulit, budget, finish) agar mendapat rekomendasi.
+- US-02: Sebagai customer, saya mengisi kuis (jenis produk Foundation/Concealer, depth, undertone, jenis kulit, budget, finish) agar mendapat rekomendasi.
 - US-03: Sebagai customer, saya bisa mengunggah foto pergelangan tangan (opsional) agar warna kulit terdeteksi otomatis.
 - US-04: Sebagai customer, saya melihat 5 shade teratas dengan skor kecocokan dan alasan singkat.
 - US-05: Sebagai customer, saya bisa menyimpan shade ke favorit.
@@ -63,7 +63,7 @@ Semua angka "sebelum" dan "sesudah" yang bukan dari sumber publik harus ditulis 
 | ID | Kebutuhan | Role | Prioritas |
 |---|---|---|---|
 | FR-01 | Registrasi, login, logout, otorisasi berbasis role | Semua | Must |
-| FR-02 | Kuis profil kulit multi-langkah | Customer | Must |
+| FR-02 | Kuis profil kulit multi-langkah dengan pilihan jenis produk Foundation/Concealer | Customer | Must |
 | FR-03 | Mesin rekomendasi (lihat bagian 7) | Customer | Must |
 | FR-04 | Halaman hasil: top-5, skor, alasan, swatch warna | Customer | Must |
 | FR-05 | Favorit dan riwayat rekomendasi | Customer | Should |
@@ -91,6 +91,7 @@ Semua angka "sebelum" dan "sesudah" yang bukan dari sumber publik harus ditulis 
 **Input**
 | Field | Nilai |
 |---|---|
+| category | foundation / concealer (wajib, dipilih di kuis) |
 | depth | skala 1-10 (mengacu pada Monk Skin Tone Scale) |
 | undertone | warm / cool / neutral / olive |
 | skin_type | oily / dry / combination / normal / sensitive |
@@ -99,7 +100,7 @@ Semua angka "sebelum" dan "sesudah" yang bukan dari sumber publik harus ditulis 
 | wrist_photo | opsional, diubah menjadi estimasi hex/LAB di browser |
 
 **Proses**
-1. **Hard filter:** buang shade dengan harga di atas `budget_max`.
+1. **Hard filter:** saring katalog ke kategori produk yang dipilih (`Product.category` = foundation/concealer), lalu buang shade dengan harga di atas `budget_max`. Filter ini dijalankan sebelum scoring dan pengambilan top-5.
 2. **Skor kemiripan warna:** hitung Delta E (CIEDE2000 atau CIE76) antara warna kulit target (dari depth + undertone, atau dari foto) dan warna shade. Normalisasi menjadi 0-1.
 3. **Skor gabungan:**
    `skor = 0.50*warna + 0.20*undertone + 0.15*jenis_kulit + 0.10*harga + 0.05*finish`
@@ -139,7 +140,7 @@ Semua angka "sebelum" dan "sesudah" yang bukan dari sumber publik harus ditulis 
 
 8. **Tie-break.** Jika skor sama: Delta E terkecil, lalu harga termurah, lalu `Shade.id`, agar hasil deterministik dan dapat diuji.
 
-9. **Concealer.** Memakai pipeline yang sama dengan foundation. Formula khusus concealer (koreksi area bawah mata) di luar cakupan versi ini dan dicatat sebagai keterbatasan.
+9. **Concealer.** Memakai pipeline yang sama dengan foundation, tetapi hanya shade dari produk `CONCEALER` yang masuk kandidat jika pengguna memilih Concealer (begitu pula sebaliknya untuk Foundation). Formula khusus concealer (koreksi area bawah mata) di luar cakupan versi ini dan dicatat sebagai keterbatasan.
 
 **Sumber data:** katalog dummy dibuat via script seed, seluruhnya simulasi dan bukan data resmi Sephora atau brand mana pun.
 - **5 brand fiktif**, minimal **150 shade** (30-35 per brand):
@@ -166,7 +167,7 @@ Semua angka "sebelum" dan "sesudah" yang bukan dari sumber publik harus ditulis 
 - `Brand` (id, name)
 - `Product` (id, brandId, name, category [foundation|concealer], price, finish, skinTypes[])
 - `Shade` (id, productId, code, name, hex, labL, labA, labB, undertone, depth)
-- `SkinProfile` (id, userId, depth, undertone, skinType, budgetMax, finish, createdAt)
+- `SkinProfile` (id, userId, category [foundation|concealer], depth, undertone, skinType, budgetMax, finish, createdAt)
 - `Recommendation` (id, profileId, shadeId, rank, score, reason)
 - `Feedback` (id, recommendationId, userId, isMatch, note, createdAt)
 - `Favorite` (id, userId, shadeId)
@@ -198,7 +199,7 @@ Pembayaran, checkout sungguhan, integrasi API Sephora asli, try-on AR, penyimpan
 ## 12. Kriteria penerimaan (definition of done)
 
 - Dua role berfungsi dan route admin terlindungi.
-- Kuis menghasilkan top-5 dengan skor dan alasan untuk semua kombinasi input valid.
+- Kuis (termasuk pilihan jenis produk Foundation/Concealer) menghasilkan top-5 dengan skor dan alasan untuk semua kombinasi input valid; pilihan jenis produk tampil di ringkasan hasil.
 - Metrik evaluasi dapat dijalankan dengan satu perintah dan hasilnya tampil di halaman evaluasi.
 - Dashboard menampilkan minimal 4 widget dari data nyata di database.
 - Seed data tersedia (`npm run seed`): 5 brand fiktif, minimal 150 shade, depth 1-10 merata, plus data retur dummy; README berisi langkah instalasi.

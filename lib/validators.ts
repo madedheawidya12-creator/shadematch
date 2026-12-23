@@ -31,16 +31,19 @@ export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 
 // Quiz multi-step: setiap step menerima satu field.
-// Langkah: depth (1-10), undertone, skin_type, budget_max (IDR), finish (opsional).
+// Langkah: category (foundation|concealer), depth (1-10), undertone, skin_type, budget_max (IDR), finish (opsional).
 
 export const quizStepSchema = z.object({
-  step: z.number().int().min(1).max(5), // 5 langkah
+  step: z.number().int().min(1).max(6), // 6 langkah
   value: z.string().trim(),
 });
 
 export type QuizStepInput = z.infer<typeof quizStepSchema>;
 
 export const quizCompletionSchema = z.object({
+  category: z.enum(["foundation", "concealer"], {
+    message: "Jenis produk harus foundation atau concealer",
+  }),
   depth: z.number().int().min(1).max(10),
   undertone: z.enum(["warm", "cool", "neutral", "olive"]),
   skinType: z.enum(["oily", "dry", "combination", "normal", "sensitive"]),

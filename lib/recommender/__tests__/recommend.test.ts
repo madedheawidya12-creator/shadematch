@@ -304,6 +304,52 @@ describe("recommend.ts - pipeline rekomendasi", () => {
     expect(result[0].shade.id).toBe("z-near");
   });
 
+  test("recommend: filter kategori diterapkan sebelum top-5", () => {
+    const target = labFromDepth(2, "warm");
+    const common = {
+      undertone: "WARM" as const,
+      labL: target.L,
+      labA: target.a,
+      labB: target.b,
+      skinTypes: ["dry"],
+      finish: "natural",
+      depth: 2,
+    };
+    // 5 foundation dengan warna dan harga ideal; tanpa filter kategori semuanya akan mengalahkan concealer.
+    const foundations = Array.from({ length: 5 }, (_, index) =>
+      makeShade({
+        ...common,
+        id: `foundation-${index}`,
+        code: `F-${index}`,
+        category: "foundation",
+        price: 100000,
+      }),
+    );
+    const concealer = makeShade({
+      ...common,
+      id: "concealer-1",
+      code: "C-1",
+      category: "concealer",
+      labL: target.L + 15,
+      price: 450000,
+      skinTypes: ["oily"],
+      finish: "matte",
+    });
+    const input: QuizInput = {
+      category: "concealer",
+      depth: 2,
+      undertone: "warm",
+      skinType: ["dry"],
+      budgetMax: 500000,
+      finish: undefined,
+    };
+
+    const result = recommend(input, [...foundations, concealer]);
+    expect(result).toHaveLength(1);
+    expect(result[0].shade.id).toBe("concealer-1");
+    expect(result[0].shade.category).toBe("concealer");
+  });
+
   test("recommend: tie-break skor dan Delta E sama memilih harga termurah sebelum ID", () => {
     const target = labFromDepth(2, "warm");
     const common = {
