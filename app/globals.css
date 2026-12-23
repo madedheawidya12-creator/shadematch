@@ -18,6 +18,8 @@
   --color-peach: #f7c9b6;
   --color-blush: #e8a2ad;
   --color-rose: #d98a9a;
+  --color-beige: #f1d9c6;
+  --color-peach-deep: #efc5aa;
 
   /* Tipografi diisi oleh next/font di app/layout.tsx */
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system,
@@ -33,6 +35,22 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Latar hero hangat: beige -> peach dengan gradasi sangat halus. */
+.hero-warm {
+  background:
+    radial-gradient(
+      900px 480px at 82% 16%,
+      rgba(255, 255, 255, 0.42),
+      transparent 68%
+    ),
+    linear-gradient(
+      155deg,
+      var(--color-beige) 0%,
+      #f9eadf 46%,
+      var(--color-peach-deep) 100%
+    );
 }
 
 /* Judul dengan gradasi peach -> rose (dipakai hemat, untuk aksen kata). */
