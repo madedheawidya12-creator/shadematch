@@ -3,9 +3,11 @@ import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatScore, normalizeScore } from "@/lib/score-format";
+import { getBrandStyle } from "@/lib/brand-style";
 import { LogoutButton } from "@/components/logout-button";
-import { FavoriteButton } from "@/components/favorite-button";
-import { FeedbackButtons } from "@/components/feedback-buttons";
+import { RecommendationCard } from "@/components/results/recommendation-card";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 const UNDERTONE_LABELS: Record<string, string> = {
   warm: "Warm",
@@ -20,6 +22,12 @@ const SKIN_TYPE_LABELS: Record<string, string> = {
   combination: "Combination (kombinasi)",
   normal: "Normal (seimbang)",
   sensitive: "Sensitive (sensitif)",
+};
+
+const FINISH_LABELS: Record<string, string> = {
+  MATTE: "Matte",
+  NATURAL: "Natural",
+  DEWY: "Dewy",
 };
 
 export default async function HasilDetailPage({
@@ -81,62 +89,65 @@ export default async function HasilDetailPage({
   const skinTypeKey = profile.skinType.toLowerCase();
 
   return (
-    <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-5xl flex-col gap-8 px-4 py-12 sm:px-6 sm:py-16">
-      <header className="space-y-2">
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
-          Hasil Rekomendasi
-        </p>
-        <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+    <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 sm:py-14">
+      <header className="max-w-2xl space-y-3">
+        <Badge>Hasil Rekomendasi</Badge>
+        <h1 className="font-display text-3xl leading-tight tracking-tight sm:text-4xl lg:text-5xl">
           Top 5 Shade untuk Anda
         </h1>
-        <p className="text-sm text-neutral-600">
+        <p className="text-sm leading-relaxed text-ink-soft sm:text-base">
           Berdasarkan jawaban kuis, berikut 5 shade teratas yang paling cocok.
         </p>
       </header>
 
-      <section className="rounded-xl border border-neutral-200 p-4">
-        <h2 className="text-sm font-semibold text-neutral-900">
+      <Card className="p-5">
+        <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent-deep">
           Ringkasan Profil
         </h2>
-        <dl className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+        <dl className="mt-4 grid grid-cols-2 gap-4 text-xs sm:grid-cols-4">
           <div>
-            <dt className="text-neutral-500">Depth</dt>
-            <dd className="font-medium text-neutral-900">{profile.depth}</dd>
+            <dt className="text-ink-soft">Depth</dt>
+            <dd className="mt-1 font-display text-2xl leading-none text-ink">
+              {profile.depth}
+            </dd>
           </div>
           <div>
-            <dt className="text-neutral-500">Undertone</dt>
-            <dd className="font-medium text-neutral-900">
+            <dt className="text-ink-soft">Undertone</dt>
+            <dd className="mt-1 font-medium text-ink">
               {UNDERTONE_LABELS[undertoneKey] ?? undertoneKey}
             </dd>
           </div>
           <div>
-            <dt className="text-neutral-500">Jenis kulit</dt>
-            <dd className="font-medium text-neutral-900">
+            <dt className="text-ink-soft">Jenis kulit</dt>
+            <dd className="mt-1 font-medium text-ink">
               {SKIN_TYPE_LABELS[skinTypeKey] ?? skinTypeKey}
             </dd>
           </div>
           <div>
-            <dt className="text-neutral-500">Budget</dt>
-            <dd className="font-medium text-neutral-900">
+            <dt className="text-ink-soft">Budget</dt>
+            <dd className="mt-1 font-medium text-ink">
               IDR {profile.budgetMax.toLocaleString("id-ID")}
             </dd>
           </div>
         </dl>
-      </section>
+      </Card>
 
       {profile.recommendations.length === 0 ? (
-        <p className="text-sm text-neutral-600">
+        <p className="text-sm text-ink-soft">
           Maaf, tidak menemukan shade yang cocok dengan kriteria saat ini. Coba
           sesuaikan budget atau pilihan lainnya di{" "}
-          <Link href="/kuis" className="font-medium text-neutral-900 underline">
+          <Link
+            href="/kuis"
+            className="font-medium text-accent-deep underline underline-offset-4"
+          >
             kuis
           </Link>
           .
         </p>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {profile.recommendations.map((rec) => {
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {profile.recommendations.map((rec, index) => {
           const shade = rec.shade;
           const product = shade.product;
           const brand = product.brand;
@@ -145,92 +156,56 @@ export default async function HasilDetailPage({
           const score = normalizeScore(rec.score);
 
           return (
-            <article
+            <RecommendationCard
               key={rec.id}
-              className="flex flex-col rounded-xl border border-neutral-200 p-4 transition hover:shadow-lg"
-            >
-              <div
-                className="h-28 w-full rounded-lg border border-neutral-200"
-                style={{ backgroundColor: shade.hex }}
-                aria-label={`Swatch ${shade.name} (${shade.code})`}
-              />
-
-              <div className="mt-3 space-y-1">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
-                  {brand.name}
-                </p>
-                <p className="text-xs text-neutral-600">{product.name}</p>
-                <p className="text-sm font-semibold text-neutral-900">
-                  {shade.code} â€” {shade.name}
-                </p>
-                <p className="text-sm font-bold text-neutral-900">
-                  IDR {product.price.toLocaleString("id-ID")}
-                </p>
-              </div>
-
-              <div className="mt-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-neutral-500">Skor kecocokan</span>
-                  <span className="font-semibold text-neutral-900">
-                    {formatScore(rec.score)}/100
-                  </span>
-                </div>
-                <div
-                  className="mt-1 h-2 w-full overflow-hidden rounded-full bg-neutral-200"
-                  role="progressbar"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={score}
-                  aria-label={`Skor ${shade.name}`}
-                >
-                  <div
-                    className="h-full rounded-full bg-neutral-900"
-                    style={{ width: `${score}%` }}
-                  />
-                </div>
-              </div>
-
-              <p className="mt-3 text-xs leading-relaxed text-neutral-600">
-                {rec.reason}
-              </p>
-
-              <div className="mt-3 flex justify-center">
-                <FavoriteButton
-                  shadeId={shade.id}
-                  initialFavorite={isFavorite}
-                />
-              </div>
-
-              <FeedbackButtons
-                recommendationId={rec.id}
-                initialIsMatch={feedback?.isMatch ?? null}
-                initialNote={feedback?.note ?? null}
-              />
-
-              <Link
-                href={`/shade/${shade.id}`}
-                className="mt-4 text-center text-xs font-medium text-neutral-700 underline hover:text-neutral-900"
-              >
-                Lihat detail shade
-              </Link>
-            </article>
+              index={index}
+              rank={rec.rank}
+              recommendationId={rec.id}
+              shadeId={shade.id}
+              shadeCode={shade.code}
+              shadeName={shade.name}
+              shadeHex={shade.hex}
+              productName={product.name}
+              brandName={brand.name}
+              category={
+                product.category === "CONCEALER" ? "concealer" : "foundation"
+              }
+              price={product.price}
+              finishLabel={FINISH_LABELS[product.finish] ?? product.finish}
+              brandStyle={getBrandStyle(brand.name).key}
+              score={score}
+              scoreLabel={formatScore(rec.score)}
+              reason={rec.reason}
+              isFavorite={isFavorite}
+              initialIsMatch={feedback?.isMatch ?? null}
+              initialNote={feedback?.note ?? null}
+            />
           );
         })}
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-neutral-500">
-        <Link href="/dashboard" className="font-medium hover:text-neutral-900">
+      <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-ink-soft">
+        <Link
+          href="/dashboard"
+          className="font-medium transition hover:text-accent-deep"
+        >
           Kembali ke Menu
         </Link>
-        <span className="text-neutral-300">â€¢</span>
-        <Link href="/riwayat" className="font-medium hover:text-neutral-900">
+        <span className="text-ink/20">•</span>
+        <Link
+          href="/riwayat"
+          className="font-medium transition hover:text-accent-deep"
+        >
           Riwayat Rekomendasi
         </Link>
-        <span className="text-neutral-300">â€¢</span>
-        <Link href="/favorite" className="font-medium hover:text-neutral-900">
+        <span className="text-ink/20">•</span>
+        <Link
+          href="/favorite"
+          className="font-medium transition hover:text-accent-deep"
+        >
           Favorit
         </Link>
-        <span className="text-neutral-300">â€¢</span>
+        <span className="text-ink/20">•</span>
         <LogoutButton />
       </div>
     </main>

@@ -169,7 +169,8 @@ export function Hero({ swatches }: { swatches: readonly SwatchItem[] }) {
 
           <ProductBottle
             hex={activeSwatch.hex}
-            category="FOUNDATION"
+            category="foundation"
+            brandStyle="default"
             className="relative z-10 h-[330px] w-auto sm:h-[400px] lg:h-[450px]"
           />
 
