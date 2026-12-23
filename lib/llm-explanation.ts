@@ -5,7 +5,12 @@
 import { z } from "zod";
 
 export const GEMINI_MODEL = "gemini-3.8-flash";
-export const GEMINI_TIMEOUT_MS = 5000;
+// Fallback jika model utama sedang timeout/503 high demand.
+export const GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite";
+export const GEMINI_MODELS = [GEMINI_MODEL, GEMINI_FALLBACK_MODEL] as const;
+// Gemini 3.8 Flash default thinking = medium; dengan thinking low + output 4096,
+// 15 detik memberi ruang cukup untuk 5 alasan.
+export const GEMINI_TIMEOUT_MS = 15000;
 
 export type ReasonSource = "ai" | "template";
 
@@ -52,6 +57,7 @@ const geminiEnvelopeSchema = z.object({
             parts: z.array(z.object({ text: z.string() })).min(1),
           })
           .optional(),
+        finishReason: z.string().optional(),
       }),
     )
     .min(1),
@@ -62,9 +68,53 @@ const explanationItemSchema = z.object({
   reason: z.string().trim().min(1).max(400),
 });
 
-const explanationPayloadSchema = z.object({
-  explanations: z.array(z.unknown()).min(1),
-});
+// Model kadang membungkus array dalam { explanations }, kadang mengembalikan array langsung.
+const explanationPayloadSchema = z.union([
+  z.object({ explanations: z.array(z.unknown()).min(1) }),
+  z.array(z.unknown()).min(1),
+]);
+
+// Log server tidak boleh memuat API key atau data rahasia.
+function sanitizeForLog(value: string, apiKey: string): string {
+  return value
+    .split(apiKey)
+    .join("[REDACTED]")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 500);
+}
+
+function readGeminiErrorInfo(
+  responseText: string,
+  apiKey: string,
+): { status?: string; message: string } {
+  try {
+    const parsed = JSON.parse(responseText) as {
+      error?: { status?: unknown; message?: unknown };
+    };
+    const status =
+      typeof parsed.error?.status === "string" ? parsed.error.status : undefined;
+    const message =
+      typeof parsed.error?.message === "string"
+        ? parsed.error.message
+        : responseText;
+    return { status, message: sanitizeForLog(message, apiKey) };
+  } catch {
+    return { message: sanitizeForLog(responseText, apiKey) };
+  }
+}
+
+function readFinishReason(responseText: string): string | undefined {
+  try {
+    const parsed = JSON.parse(responseText) as {
+      candidates?: { finishReason?: unknown }[];
+    };
+    const finishReason = parsed.candidates?.[0]?.finishReason;
+    return typeof finishReason === "string" ? finishReason : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 // Guard sederhana untuk klaim yang tidak ada di data produk kita.
 // Jika LLM mengarang atribut seperti ini, alasannya diganti alasan template.
@@ -150,9 +200,14 @@ export function buildExplanationPrompt(
 // Ambil JSON dari teks respons; toleran terhadap code fence markdown.
 export function extractJsonText(text: string): string | null {
   const trimmed = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-  const start = trimmed.indexOf("{");
-  const end = trimmed.lastIndexOf("}");
-  if (start === -1 || end <= start) return null;
+  const objectStart = trimmed.indexOf("{");
+  const arrayStart = trimmed.indexOf("[");
+  const candidates = [objectStart, arrayStart].filter((index) => index >= 0);
+  if (candidates.length === 0) return null;
+  const start = Math.min(...candidates);
+  const open = trimmed[start];
+  const end = trimmed.lastIndexOf(open === "{" ? "}" : "]");
+  if (end <= start) return null;
   return trimmed.slice(start, end + 1);
 }
 
@@ -191,7 +246,11 @@ export function parseGeminiExplanations(
   const payload = explanationPayloadSchema.safeParse(payloadJson);
   if (!payload.success) return fallback;
 
-  for (const rawItem of payload.data.explanations) {
+  const items = Array.isArray(payload.data)
+    ? payload.data
+    : payload.data.explanations;
+
+  for (const rawItem of items) {
     const item = explanationItemSchema.safeParse(rawItem);
     if (!item.success) continue;
     const slot = item.data.index - 1;
@@ -216,57 +275,137 @@ export async function generateLlmReasons(
   const fallback = fallbackExplanationResult(shades);
   if (shades.length === 0) return fallback;
 
-  const apiKey = options?.apiKey ?? process.env.GEMINI_API_KEY;
-  if (!apiKey) return fallback;
+  const apiKey = (options?.apiKey ?? process.env.GEMINI_API_KEY)?.trim();
+  if (!apiKey) {
+    console.warn(
+      "[llm] GEMINI_API_KEY tidak tersedia di server; memakai alasan template.",
+    );
+    return fallback;
+  }
 
   const fetchImpl = options?.fetchImpl ?? fetch;
   const timeoutMs = options?.timeoutMs ?? GEMINI_TIMEOUT_MS;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const prompt = buildExplanationPrompt(profile, shades);
 
-  try {
-    const response = await fetchImpl(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: "user",
-              parts: [{ text: buildExplanationPrompt(profile, shades) }],
-            },
-          ],
-          generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: 1024,
-            responseMimeType: "application/json",
+  // Coba model utama lebih dulu; jika timeout/503/error, coba model fallback.
+  for (const model of GEMINI_MODELS) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const startedAt = Date.now();
+
+    try {
+      const response = await fetchImpl(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
           },
-        }),
-        signal: controller.signal,
-      },
-    );
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [{ text: prompt }],
+              },
+            ],
+            generationConfig: {
+              temperature: 0.2,
+              maxOutputTokens: 4096,
+              responseMimeType: "application/json",
+              // Tanpa ini Gemini 3.8 Flash memakai thinking medium (default),
+              // respons bisa melewati timeout dan token thinking memakan output.
+              thinkingConfig: { thinkingLevel: "low" },
+            },
+          }),
+          signal: controller.signal,
+        },
+      );
 
-    if (!response.ok) return fallback;
-    const responseText = await response.text();
-    const parsed = parseGeminiExplanations(responseText, shades.length);
+      const elapsedMs = Date.now() - startedAt;
 
-    const reasons = fallback.reasons.map((templateReason, index) => {
-      const aiReason = parsed[index];
-      return aiReason ?? templateReason;
-    });
-    const sources: ReasonSource[] = parsed.map((aiReason) =>
-      aiReason ? "ai" : "template",
-    );
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorInfo = readGeminiErrorInfo(errorText, apiKey);
+        console.error("[llm] Gemini HTTP error", {
+          model,
+          httpStatus: response.status,
+          elapsedMs,
+          errorStatus: errorInfo.status,
+          errorMessage: errorInfo.message,
+        });
+        continue;
+      }
 
-    return { reasons, sources };
-  } catch {
-    // Termasuk timeout/AbortError, error jaringan, dan kegagalan parsing fetch.
-    return fallback;
-  } finally {
-    clearTimeout(timer);
+      const responseText = await response.text();
+      const parsed = parseGeminiExplanations(responseText, shades.length);
+      const aiCount = parsed.filter((reason) => reason !== null).length;
+
+      if (aiCount === 0) {
+        console.error("[llm] Respons Gemini tidak valid atau kosong", {
+          model,
+          httpStatus: response.status,
+          elapsedMs,
+          expectedCount: shades.length,
+          aiCount,
+          finishReason: readFinishReason(responseText),
+        });
+        continue;
+      }
+
+      if (aiCount < shades.length) {
+        console.warn("[llm] Sebagian alasan AI tidak valid; sisanya template", {
+          model,
+          httpStatus: response.status,
+          elapsedMs,
+          expectedCount: shades.length,
+          aiCount,
+          finishReason: readFinishReason(responseText),
+        });
+      }
+
+      if (model !== GEMINI_MODEL) {
+        console.warn("[llm] Memakai model fallback Gemini", {
+          model,
+          elapsedMs,
+          aiCount,
+          expectedCount: shades.length,
+        });
+      }
+
+      const reasons = fallback.reasons.map((templateReason, index) => {
+        const aiReason = parsed[index];
+        return aiReason ?? templateReason;
+      });
+      const sources: ReasonSource[] = parsed.map((aiReason) =>
+        aiReason ? "ai" : "template",
+      );
+
+      return { reasons, sources };
+    } catch (err) {
+      const elapsedMs = Date.now() - startedAt;
+      if (controller.signal.aborted) {
+        console.error("[llm] Gemini timeout", {
+          model,
+          timeoutMs,
+          elapsedMs,
+        });
+      } else {
+        console.error("[llm] Permintaan Gemini gagal", {
+          model,
+          elapsedMs,
+          errorName: err instanceof Error ? err.name : "UnknownError",
+          errorMessage: sanitizeForLog(
+            err instanceof Error ? err.message : String(err),
+            apiKey,
+          ),
+        });
+      }
+      continue;
+    } finally {
+      clearTimeout(timer);
+    }
   }
+
+  return fallback;
 }

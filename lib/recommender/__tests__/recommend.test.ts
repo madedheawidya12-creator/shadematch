@@ -304,6 +304,34 @@ describe("recommend.ts - pipeline rekomendasi", () => {
     expect(result[0].shade.id).toBe("z-near");
   });
 
+  test("recommend: alasan template menyebut jenis kulit pengguna, bukan label depth shade", () => {
+    const target = labFromDepth(2, "warm");
+    const shade = makeShade({
+      id: "dry-skin",
+      undertone: "WARM",
+      labL: target.L,
+      labA: target.a,
+      labB: target.b,
+      price: 200000,
+      skinTypes: ["dry"],
+      finish: "matte",
+      depth: 5,
+      name: "Fair Warm",
+    });
+    const input: QuizInput = {
+      depth: 2,
+      undertone: "warm",
+      skinType: ["dry"],
+      budgetMax: 500000,
+      finish: "matte",
+    };
+
+    const [result] = recommend(input, [shade]);
+    expect(result.reason).toContain("kering (dry)");
+    expect(result.reason).not.toContain("Medium");
+    expect(result.reason).not.toContain("Fair Warm");
+  });
+
   test("recommend: filter kategori diterapkan sebelum top-5", () => {
     const target = labFromDepth(2, "warm");
     const common = {

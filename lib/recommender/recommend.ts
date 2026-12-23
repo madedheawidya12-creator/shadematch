@@ -49,38 +49,33 @@ export type Recommendation = {
   reason: string; // alasan template singkat
 };
 
-// Daftat label depth per indeks 1-10.
-const DEPTH_LABELS = [
-  "Porcelain",
-  "Fair",
-  "Light",
-  "Light Medium",
-  "Medium",
-  "Tan",
-  "Deep Tan",
-  "Rich",
-  "Deep",
-  "Espresso",
-];
+// Label jenis kulit pengguna untuk alasan template.
+// Penting: sebut jenis kulit (oily/dry/...), bukan nama/label depth shade.
+const SKIN_TYPE_LABELS: Record<string, string> = {
+  oily: "berminyak (oily)",
+  dry: "kering (dry)",
+  combination: "kombinasi (combination)",
+  normal: "normal (normal)",
+  sensitive: "sensitif (sensitive)",
+};
 
 // Menghasilkan alasan berbasis template (PRD bagian 7 point 4).
-// Contoh: "Undertone warm cocok, selisih warna kecil, formula matte cocok untuk kulit berminyak"
+// Contoh: "Undertone warm cocok, selisih warna kecil, cocok untuk jenis kulit berminyak (oily)"
 function generateReason(
   warnaScore: number,
   kulitScore: number,
   finishScore: number,
   undertoneScore: number,
   undertone: string,
-  inputDepth: number,
+  inputSkinTypes: string[],
   shade: ShadeWithScore
 ): string {
   const undertoneLabel = undertone.charAt(0).toUpperCase() + undertone.slice(1);
   const shadeUndertoneLabel =
     shade.undertone.charAt(0).toUpperCase() +
     shade.undertone.slice(1).toLowerCase();
-  // Label depth mengikuti input kuis, bukan metadata shade, agar tidak menyesatkan
-  // ketika data shade punya depth yang berbeda dari LAB-nya.
-  const depthLabel = DEPTH_LABELS[Math.round(inputDepth) - 1] || "";
+  const skinTypeKey = inputSkinTypes[0]?.toLowerCase() ?? "";
+  const skinTypeLabel = SKIN_TYPE_LABELS[skinTypeKey] ?? skinTypeKey;
 
   const undertoneReason = undertoneScore > 0
     ? `Undertone ${undertoneLabel} cocok`
@@ -97,15 +92,13 @@ function generateReason(
   }
 
   if (kulitScore) {
-    reason += ", jenis kulit sesuai";
+    reason += skinTypeLabel
+      ? `, cocok untuk jenis kulit ${skinTypeLabel}`
+      : ", jenis kulit sesuai";
   }
 
   if (finishScore) {
     reason += ", formula sesuai";
-  }
-
-  if (depthLabel) {
-    reason += ` untuk kulit ${depthLabel}`;
   }
 
   return reason;
@@ -181,7 +174,7 @@ export function recommend(
       finishScore > 0 ? 1 : 0,
       undertoneScore,
       input.undertone,
-      input.depth,
+      input.skinType,
       shade,
     );
 

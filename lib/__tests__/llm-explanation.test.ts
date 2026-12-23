@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import {
   buildExplanationPrompt,
   generateLlmReasons,
@@ -194,23 +194,45 @@ describe("llm-explanation - generateLlmReasons", () => {
     expect(headers["x-goog-api-key"]).toBe("test-key");
     const body = JSON.parse(String(requestInit?.body)) as {
       contents: { parts: { text: string }[] }[];
+      generationConfig: {
+        maxOutputTokens: number;
+        thinkingConfig: { thinkingLevel: string };
+      };
     };
     expect(body.contents[0].parts[0].text).toContain("PB-F1-01");
+    expect(body.generationConfig.thinkingConfig.thinkingLevel).toBe("low");
+    expect(body.generationConfig.maxOutputTokens).toBeGreaterThanOrEqual(4096);
     expect(shades.map((shade) => shade.score)).toEqual(originalScores);
     expect(shades.map((shade) => shade.rank)).toEqual(originalRanks);
   });
 
-  test("HTTP error fallback semua ke template", async () => {
+  test("HTTP error fallback semua ke template dan mencatat status tanpa key", async () => {
     const shades = makeShades();
-    const fetchImpl = (async () => geminiEnvelope({}, 500)) as typeof fetch;
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const fetchImpl = (async () =>
+        new Response(
+          JSON.stringify({
+            error: { status: "UNAUTHENTICATED", message: "API key test-key ditolak" },
+          }),
+          { status: 401, headers: { "Content-Type": "application/json" } },
+        )) as typeof fetch;
 
-    const result = await generateLlmReasons(profile, shades, {
-      apiKey: "test-key",
-      fetchImpl,
-    });
+      const result = await generateLlmReasons(profile, shades, {
+        apiKey: "test-key",
+        fetchImpl,
+      });
 
-    expect(result.reasons).toEqual(shades.map((shade) => shade.templateReason));
-    expect(result.sources.every((source) => source === "template")).toBe(true);
+      expect(result.reasons).toEqual(shades.map((shade) => shade.templateReason));
+      expect(result.sources.every((source) => source === "template")).toBe(true);
+      expect(errorSpy).toHaveBeenCalled();
+      const logged = JSON.stringify(errorSpy.mock.calls);
+      expect(logged).toContain("401");
+      expect(logged).toContain("UNAUTHENTICATED");
+      expect(logged).not.toContain("test-key");
+    } finally {
+      errorSpy.mockRestore();
+    }
   });
 
   test("error jaringan fallback semua ke template", async () => {
@@ -245,6 +267,69 @@ describe("llm-explanation - generateLlmReasons", () => {
 
     expect(result.reasons).toEqual(shades.map((shade) => shade.templateReason));
     expect(result.sources.every((source) => source === "template")).toBe(true);
+  });
+
+  test("model utama 503 fallback ke gemini-3.5-flash-lite dan menerima array langsung", async () => {
+    const shades = makeShades();
+    const urls: string[] = [];
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const fetchImpl = (async (input: RequestInfo | URL) => {
+        const url = String(input);
+        urls.push(url);
+        if (url.includes("gemini-3.8-flash")) {
+          return new Response(
+            JSON.stringify({
+              error: { status: "UNAVAILABLE", message: "high demand" },
+            }),
+            { status: 503, headers: { "Content-Type": "application/json" } },
+          );
+        }
+        return new Response(
+          JSON.stringify({
+            candidates: [
+              {
+                content: {
+                  parts: [
+                    {
+                      text: JSON.stringify(
+                        shades.map((shade, index) => ({
+                          index: index + 1,
+                          reason: `Alasan fallback ${index + 1}.`,
+                        })),
+                      ),
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      }) as typeof fetch;
+
+      const result = await generateLlmReasons(profile, shades, {
+        apiKey: "test-key",
+        fetchImpl,
+      });
+
+      expect(urls[0]).toContain("gemini-3.8-flash");
+      expect(urls[1]).toContain("gemini-3.5-flash-lite");
+      expect(result.reasons).toEqual([
+        "Alasan fallback 1.",
+        "Alasan fallback 2.",
+        "Alasan fallback 3.",
+        "Alasan fallback 4.",
+        "Alasan fallback 5.",
+      ]);
+      expect(result.sources.every((source) => source === "ai")).toBe(true);
+      expect(JSON.stringify(errorSpy.mock.calls)).toContain("503");
+      expect(JSON.stringify(warnSpy.mock.calls)).toContain("fallback");
+    } finally {
+      errorSpy.mockRestore();
+      warnSpy.mockRestore();
+    }
   });
 
   test("respons sebagian valid: item valid berlabel AI, sisanya template", async () => {
