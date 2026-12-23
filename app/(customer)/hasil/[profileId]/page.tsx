@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatScore, normalizeScore } from "@/lib/score-format";
 import { getBrandStyle } from "@/lib/brand-style";
+import { generateLlmReasons } from "@/lib/llm-explanation";
 import { LogoutButton } from "@/components/logout-button";
 import { RecommendationCard } from "@/components/results/recommendation-card";
 import { Badge } from "@/components/ui/badge";
@@ -93,6 +94,35 @@ export default async function HasilDetailPage({
   const undertoneKey = profile.undertone.toLowerCase();
   const skinTypeKey = profile.skinType.toLowerCase();
 
+  // FR-10: minta penjelasan natural dari LLM (server-side). Jika gagal/timeout,
+  // fungsi mengembalikan alasan template; skor dan urutan tidak pernah diubah.
+  const explanations = await generateLlmReasons(
+    {
+      category: profile.category.toLowerCase(),
+      depth: profile.depth,
+      undertone: undertoneKey,
+      skinType: skinTypeKey,
+      budgetMax: profile.budgetMax,
+      finish: profile.finish ? profile.finish.toLowerCase() : null,
+    },
+    profile.recommendations.map((rec) => ({
+      rank: rec.rank,
+      brand: rec.shade.product.brand.name,
+      productName: rec.shade.product.name,
+      category: rec.shade.product.category.toLowerCase(),
+      shadeCode: rec.shade.code,
+      shadeName: rec.shade.name,
+      hex: rec.shade.hex,
+      price: rec.shade.product.price,
+      finish: rec.shade.product.finish.toLowerCase(),
+      skinTypes: rec.shade.product.skinTypes.map((type) => type.toLowerCase()),
+      depth: rec.shade.depth,
+      undertone: rec.shade.undertone.toLowerCase(),
+      score: normalizeScore(rec.score),
+      templateReason: rec.reason,
+    })),
+  );
+
   return (
     <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 sm:py-14">
       <header className="max-w-2xl space-y-3">
@@ -165,6 +195,10 @@ export default async function HasilDetailPage({
           const isFavorite = favoriteShadeIds.has(shade.id);
           const feedback = feedbackRecords.get(rec.id) ?? null;
           const score = normalizeScore(rec.score);
+          const explanation = {
+            reason: explanations.reasons[index] ?? rec.reason,
+            source: explanations.sources[index] ?? ("template" as const),
+          };
 
           return (
             <RecommendationCard
@@ -186,7 +220,8 @@ export default async function HasilDetailPage({
               brandStyle={getBrandStyle(brand.name).key}
               score={score}
               scoreLabel={formatScore(rec.score)}
-              reason={rec.reason}
+              reason={explanation.reason}
+              reasonSource={explanation.source}
               isFavorite={isFavorite}
               initialIsMatch={feedback?.isMatch ?? null}
               initialNote={feedback?.note ?? null}

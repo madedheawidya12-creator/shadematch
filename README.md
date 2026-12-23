@@ -56,6 +56,7 @@ Isi file `.env` (jangan pernah commit file ini):
 |---|---|
 | `DATABASE_URL` | Connection string PostgreSQL, misalnya format `postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public`. Sesuaikan dengan database lokal atau Neon/Supabase Anda. |
 | `AUTH_SECRET` | String acak panjang untuk menandatangani sesi NextAuth. Isi dengan nilai acak yang hanya Anda ketahui. |
+| `GEMINI_API_KEY` | Opsional. API key Gemini untuk penjelasan rekomendasi AI (FR-10), hanya dipakai di server. Jika kosong, gagal, atau timeout, halaman hasil memakai alasan template. |
 
 Lihat `.env.example` untuk format placeholder-nya.
 
@@ -134,13 +135,14 @@ Password di database disimpan dalam bentuk hash bcrypt. Registrasi publik selalu
 - Dashboard admin berisi analitik dari data nyata database (ringkasan, top shade, rasio feedback, produk tidak cocok, tren retur, distribusi depth).
 - Evaluasi model offline: Hit Rate@5, Precision@5, MRR vs baseline acak dan filter depth, halaman `/admin/evaluasi`.
 - Halaman feedback admin dengan pagination dan ekspor CSV yang aman terhadap CSV injection.
+- Penjelasan rekomendasi AI (FR-10, opsional) via Gemini API di server dengan fallback alasan template dan label sumber alasan di halaman hasil.
 
 ## Keterbatasan
 
 - Semua katalog, akun, retur, dan profil uji adalah data sintetis/dummy.
 - Warna target kulit disederhanakan memakai heuristik `depth + undertone` ke LAB, bukan pengukuran kulit nyata.
 - Evaluasi pada data sintetis bersifat optimistis; ground truth memakai aturan heuristik tersembunyi.
-- Fitur estimasi warna dari foto pergelangan tangan dan penjelasan LLM belum diimplementasikan.
+- Fitur estimasi warna dari foto pergelangan tangan belum diimplementasikan. Penjelasan LLM memakai Gemini API opsional; jika tidak dikonfigurasi, hasil memakai alasan template.
 - Skor rekomendasi adalah estimasi, bukan jaminan kecocokan shade.
 
 ## Catatan keamanan dan privasi

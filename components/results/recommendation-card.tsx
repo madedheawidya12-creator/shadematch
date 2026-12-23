@@ -27,6 +27,7 @@ export type RecommendationCardProps = {
   score: number;
   scoreLabel: string;
   reason: string;
+  reasonSource: "ai" | "template";
   isFavorite: boolean;
   initialIsMatch: boolean | null;
   initialNote: string | null;
@@ -52,6 +53,7 @@ export function RecommendationCard({
   score,
   scoreLabel,
   reason,
+  reasonSource,
   isFavorite,
   initialIsMatch,
   initialNote,
@@ -185,9 +187,26 @@ export function RecommendationCard({
             </div>
           </div>
 
-          <p className="mt-4 rounded-2xl border border-ink/10 bg-cream/70 p-3.5 text-sm leading-relaxed text-ink-soft">
-            {reason}
-          </p>
+          <div className="mt-4 rounded-2xl border border-ink/10 bg-cream/70 p-3.5">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] ${
+                reasonSource === "ai"
+                  ? "bg-accent-soft text-accent-deep"
+                  : "bg-ink/5 text-ink-soft"
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 rounded-full ${
+                  reasonSource === "ai" ? "bg-accent" : "bg-ink/30"
+                }`}
+              />
+              {reasonSource === "ai" ? "Alasan AI" : "Alasan template"}
+            </span>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+              {reason}
+            </p>
+          </div>
 
           <div className="mt-auto pt-5">
             <div className="flex flex-wrap items-center gap-3">
