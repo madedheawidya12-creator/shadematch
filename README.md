@@ -6,6 +6,17 @@ ShadeMatch adalah aplikasi web rekomendasi shade foundation dan concealer untuk 
 
 Spesifikasi lengkap ada di [`PRD.md`](PRD.md) dan aturan pengembangan di [`AGENTS.md`](AGENTS.md).
 
+## Demo online
+
+Link demo: [URL_VERCEL](URL_VERCEL)
+
+Akun demo:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@shadematch.test` | `Admin#2026` |
+| Customer | `customer@shadematch.test` | `Customer#2026` |
+
 ## Tech stack
 
 - Next.js (App Router) + TypeScript strict
