@@ -15,6 +15,12 @@ import {
   TopMismatchTable,
   TopShadesChart,
 } from "@/components/admin/analytics-charts";
+import {
+  SummaryCards,
+  type SummaryCardItem,
+} from "@/components/admin/summary-cards";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 export default async function AdminDashboardPage() {
   const session = await auth();
@@ -37,92 +43,82 @@ export default async function AdminDashboardPage() {
     getDepthDistribution(),
   ]);
 
-  const summaryCards = [
-    { label: "Total Kuis", value: summary.totalProfiles },
-    { label: "Total Rekomendasi", value: summary.totalRecommendations },
-    { label: "Total Feedback", value: summary.totalFeedback },
-    { label: "Total Favorit", value: summary.totalFavorites },
+  const summaryCards: SummaryCardItem[] = [
+    { label: "Total Kuis", value: summary.totalProfiles, icon: "quiz" },
+    {
+      label: "Total Rekomendasi",
+      value: summary.totalRecommendations,
+      icon: "sparkle",
+    },
+    { label: "Total Feedback", value: summary.totalFeedback, icon: "heart" },
+    { label: "Total Favorit", value: summary.totalFavorites, icon: "bookmark" },
   ];
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
-      <header className="space-y-1">
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
-          Dashboard Admin
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
+      <header className="max-w-2xl space-y-3">
+        <Badge>Dashboard Admin</Badge>
+        <h1 className="font-display text-3xl leading-tight tracking-tight sm:text-4xl">
           Analitik ShadeMatch
         </h1>
-        <p className="text-sm text-neutral-600">
+        <p className="text-sm leading-relaxed text-ink-soft sm:text-base">
           Ringkasan data kuis, rekomendasi, feedback, favorit, dan retur dari
           database.
         </p>
       </header>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {summaryCards.map((card) => (
-          <div
-            key={card.label}
-            className="rounded-xl border border-neutral-200 p-4"
-          >
-            <p className="text-xs text-neutral-500">{card.label}</p>
-            <p className="mt-1 text-2xl font-semibold text-neutral-900">
-              {card.value.toLocaleString("id-ID")}
-            </p>
-          </div>
-        ))}
-      </section>
+      <SummaryCards items={summaryCards} />
 
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="min-w-0 rounded-xl border border-neutral-200 p-4">
-          <h2 className="text-sm font-semibold text-neutral-900">
+        <Card className="min-w-0 p-5 sm:p-6">
+          <h2 className="font-display text-xl tracking-tight">
             Top 10 Shade Paling Sering Direkomendasikan
           </h2>
-          <p className="mb-3 text-xs text-neutral-500">
+          <p className="mb-4 mt-1 text-xs text-ink-soft">
             Label brand dan kode shade.
           </p>
           <TopShadesChart data={topShades} />
-        </div>
+        </Card>
 
-        <div className="min-w-0 rounded-xl border border-neutral-200 p-4">
-          <h2 className="text-sm font-semibold text-neutral-900">
+        <Card className="min-w-0 p-5 sm:p-6">
+          <h2 className="font-display text-xl tracking-tight">
             Rasio Feedback Cocok vs Tidak Cocok
           </h2>
-          <p className="mb-3 text-xs text-neutral-500">
+          <p className="mb-4 mt-1 text-xs text-ink-soft">
             Berdasarkan seluruh feedback customer.
           </p>
           <FeedbackDonutChart data={feedbackRatio} />
-        </div>
+        </Card>
 
-        <div className="min-w-0 rounded-xl border border-neutral-200 p-4">
-          <h2 className="text-sm font-semibold text-neutral-900">
+        <Card className="min-w-0 p-5 sm:p-6">
+          <h2 className="font-display text-xl tracking-tight">
             Tren Retur per Bulan
           </h2>
-          <p className="mb-3 text-xs text-neutral-500">
+          <p className="mb-4 mt-1 text-xs text-ink-soft">
             12 bulan terakhir (data dummy ReturnRecord).
           </p>
           <ReturnTrendChart data={returnTrend} />
-        </div>
+        </Card>
 
-        <div className="min-w-0 rounded-xl border border-neutral-200 p-4">
-          <h2 className="text-sm font-semibold text-neutral-900">
+        <Card className="min-w-0 p-5 sm:p-6">
+          <h2 className="font-display text-xl tracking-tight">
             Top 5 Produk dengan Feedback Tidak Cocok
           </h2>
-          <p className="mb-3 text-xs text-neutral-500">
+          <p className="mb-4 mt-1 text-xs text-ink-soft">
             Produk yang paling sering dinilai tidak cocok.
           </p>
           <TopMismatchTable data={topMismatches} />
-        </div>
+        </Card>
 
-        <div className="min-w-0 rounded-xl border border-neutral-200 p-4 lg:col-span-2">
-          <h2 className="text-sm font-semibold text-neutral-900">
+        <Card className="min-w-0 p-5 sm:p-6 lg:col-span-2">
+          <h2 className="font-display text-xl tracking-tight">
             Distribusi Depth Profil Kuis Customer
           </h2>
-          <p className="mb-3 text-xs text-neutral-500">
+          <p className="mb-4 mt-1 text-xs text-ink-soft">
             Jumlah SkinProfile per depth 1–10 untuk analisis bias cakupan shade.
           </p>
           <DepthDistributionChart data={depthDistribution} />
-        </div>
+        </Card>
       </section>
     </main>
   );
