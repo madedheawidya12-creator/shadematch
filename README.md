@@ -8,7 +8,7 @@ Spesifikasi lengkap ada di [`PRD.md`](PRD.md) dan aturan pengembangan di [`AGENT
 
 ## Demo online
 
-Link demo: [URL_VERCEL](URL_VERCEL)
+Link demo: [https://shadematch-coral.vercel.app/](https://shadematch-coral.vercel.app/)
 
 Akun demo:
 
